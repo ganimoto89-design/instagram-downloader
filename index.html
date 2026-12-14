@@ -3,329 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instagram Downloader</title>
-
+<title>Multi Platform Link Manager</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f0ff;
-  color: #242033;
-  transition: 0.3s;
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f2f4f8;color:#222;
+  transition:.3s;
 }
-
-header {
-  background: #7138d8;
-  color: white;
-  text-align: center;
-  padding: 24px;
+body.dark{background:#121212;color:#fff}
+.container{
+  max-width:600px;margin:30px auto;
+  padding:25px;border-radius:15px;
+  background:white;box-shadow:0 3px 15px #0001;
 }
-
-.container {
-  max-width: 450px;
-  margin: 35px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: 0 5px 20px #0001;
+.dark .container{background:#222;box-shadow:none}
+h1{text-align:center;color:#405de6}
+.subtitle{text-align:center;color:#777}
+.dark .subtitle{color:#ccc}
+.top{text-align:right}
+button{
+  border:0;padding:12px 16px;
+  border-radius:8px;cursor:pointer;
+  background:#405de6;color:white;
+  font-weight:bold;
 }
-
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  margin: 15px 0;
-  font-size: 15px;
+#theme{background:#333}
+.platforms{
+  display:flex;gap:8px;justify-content:center;
+  flex-wrap:wrap;margin:22px 0;
 }
-
-button {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  border-radius: 8px;
-  background: #7138d8;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
+.platforms span{
+  padding:9px 13px;border-radius:20px;
+  background:#e8eaff;color:#333;font-size:14px;
 }
-
-.copy { background: #198754; }
-.clear { background: #dc3545; }
-.dark-btn { background: #242033; }
-
-.types {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 20px 0;
+.dark .platforms span{background:#444;color:white}
+input{
+  width:100%;padding:15px;
+  border:1px solid #ccc;border-radius:8px;
+  font-size:15px;margin:10px 0;
+  background:white;color:#222;
 }
-
-.types span {
-  background: #eee5ff;
-  padding: 10px 14px;
-  border-radius: 20px;
-  font-size: 14px;
+.dark input{background:#333;color:white;border-color:#555}
+.save{width:100%;margin-top:8px}
+#message{text-align:center;min-height:22px;font-size:14px}
+.history-item{
+  padding:13px;margin:10px 0;
+  background:#f1f2f7;border-radius:8px;
+  overflow-wrap:anywhere;
 }
-
-#message {
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-.history-box {
-  margin-top: 30px;
-  text-align: left;
-}
-
-.history-item {
-  background: #f5f0ff;
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  color: #777;
-  font-size: 13px;
-  padding: 20px;
-}
-
-footer a {
-  color: #7138d8;
-  text-decoration: none;
-  margin: 5px;
-  line-height: 2;
-}
-
-/* Dark Mode */
-
-body.dark {
-  background: #15121d;
-  color: white;
-}
-
-body.dark .container {
-  background: #272331;
-  color: white;
-}
-
-body.dark input {
-  background: #383244;
-  color: white;
-  border-color: #625875;
-}
-
-body.dark .history-item {
-  background: #383244;
-  color: white;
-}
-
-body.dark .types span {
-  background: #45365d;
-  color: white;
-}
-
-body.dark footer {
-  color: #ccc;
-}
-
-body.dark footer a {
-  color: #c5a8ff;
-}
+.dark .history-item{background:#333}
+.history-item small{display:block;color:#777;margin-bottom:7px}
+.dark .history-item small{color:#ccc}
+.history-item button{margin:5px 5px 0 0;padding:8px 12px}
+.clear{background:#d93025;margin-top:12px}
+footer{text-align:center;margin-top:30px;font-size:13px;line-height:2}
+footer a{color:#405de6;text-decoration:none;margin:0 5px}
+.dark footer a{color:#9baaff}
+.note{font-size:12px;color:#777;text-align:center;margin-top:18px}
+.dark .note{color:#bbb}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h2>Instagram Downloader</h2>
-  <p>Simple Instagram Link Manager</p>
-</header>
 
 <div class="container">
 
-  <button class="dark-btn" onclick="toggleDarkMode()" id="darkButton">
-    🌙 Dark Mode
-  </button>
+<div class="top">
+<button id="theme" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+</div>
 
-  <h2>Instagram Media</h2>
-  <p>Paste your Instagram link below</p>
+<h1>Link Manager</h1>
+<p class="subtitle">Instagram • X • YouTube</p>
 
-  <div class="types">
-    <span>Reels</span>
-    <span>Videos</span>
-    <span>Photos</span>
-    <span>Carousel</span>
-  </div>
+<div class="platforms">
+<span>📸 Instagram</span>
+<span>𝕏 X / Twitter</span>
+<span>▶ YouTube</span>
+</div>
 
-  <input id="url" type="url"
-    placeholder="Paste Instagram link here">
+<h3>Paste Your Link</h3>
 
-  <button onclick="downloadMedia()">Continue</button>
+<input type="url" id="url"
+placeholder="Paste Instagram, X or YouTube link">
 
-  <p id="message"></p>
+<button class="save" onclick="saveLink()">Save Link</button>
 
-  <div class="history-box">
-    <h3>Download History</h3>
-    <div id="history"></div>
+<p id="message"></p>
 
-    <button class="clear" onclick="clearHistory()">
-      Clear History
-    </button>
-  </div>
+<hr>
+
+<h3>📁 Link History</h3>
+<div id="history"></div>
+
+<button class="clear" onclick="clearHistory()">Clear History</button>
+
+<footer>
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a> |
+<a href="contact.html">Contact</a>
+<p>Independent website. Not affiliated with Instagram, X or YouTube.</p>
+</footer>
+
+<p class="note">
+Use only links and media you own or are authorized to access.
+This website saves links; media downloading is not connected.
+</p>
 
 </div>
 
-<footer>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="terms.html">Terms & Conditions</a> |
-    <a href="contact.html">Contact Us</a>
-  </p>
-
-  <p>Independent website. Not affiliated with Instagram.</p>
-  <p>Only use content you own or have permission to access.</p>
-</footer>
-
 <script>
+function getHistory(){
+  try{
+    let current=JSON.parse(localStorage.getItem("mediaLinkHistory"));
+    if(Array.isArray(current)) return current;
 
-function getHistory() {
-  try {
-    return JSON.parse(
-      localStorage.getItem("instagramHistory")
-    ) || [];
-  } catch (e) {
+    let old=JSON.parse(localStorage.getItem("instagramHistory")) || [];
+    if(Array.isArray(old)){
+      localStorage.setItem("mediaLinkHistory",JSON.stringify(old));
+      return old;
+    }
     return [];
-  }
+  }catch(e){return []}
 }
 
-function downloadMedia() {
+function identifyPlatform(host){
+  if(host==="instagram.com" || host==="www.instagram.com")
+    return "Instagram";
 
-  const url = document.getElementById("url").value.trim();
-  const message = document.getElementById("message");
+  if(["x.com","www.x.com","twitter.com","www.twitter.com"].includes(host))
+    return "X / Twitter";
 
-  if (!url) {
-    message.textContent = "Please paste an Instagram link.";
+  if(["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(host))
+    return "YouTube";
+
+  return null;
+}
+
+function saveLink(){
+  const input=document.getElementById("url");
+  const message=document.getElementById("message");
+  const value=input.value.trim();
+
+  if(!value){
+    message.textContent="Please paste a link first.";
     return;
   }
 
-  try {
-    const parsed = new URL(url);
+  try{
+    const parsed=new URL(value);
 
-    if (
-      parsed.protocol !== "https:" ||
-      !["instagram.com", "www.instagram.com"].includes(parsed.hostname)
-    ) {
-      message.textContent = "Please enter a valid Instagram link.";
+    if(parsed.protocol!=="https:"){
+      message.textContent="Please use a secure HTTPS link.";
       return;
     }
 
-    let history = getHistory();
+    const platform=identifyPlatform(parsed.hostname.toLowerCase());
 
-    history.unshift(url);
-    history = [...new Set(history)].slice(0, 20);
+    if(!platform){
+      message.textContent="Only Instagram, X and YouTube links are allowed.";
+      return;
+    }
 
-    localStorage.setItem(
-      "instagramHistory",
-      JSON.stringify(history)
-    );
+    let links=getHistory();
+    links=links.filter(item=>{
+      return (typeof item==="string"?item:item.url)!==parsed.href;
+    });
 
-    message.textContent =
-      "Link saved! Authorized download support is not connected yet.";
+    links.unshift({url:parsed.href,platform:platform});
+    links=links.slice(0,20);
 
-    document.getElementById("url").value = "";
+    localStorage.setItem("mediaLinkHistory",JSON.stringify(links));
+
+    message.textContent=platform+" link saved! Media downloading is not connected.";
+    input.value="";
     showHistory();
 
-  } catch (e) {
-    message.textContent = "Please enter a valid Instagram link.";
+  }catch(e){
+    message.textContent="Please enter a valid link.";
   }
 }
 
-function showHistory() {
+function showHistory(){
+  const history=document.getElementById("history");
+  const links=getHistory();
 
-  const history = getHistory();
-  const box = document.getElementById("history");
-
-  box.innerHTML = "";
-
-  if (history.length === 0) {
-    box.textContent = "No history yet.";
+  if(links.length===0){
+    history.innerHTML="<p>No links saved yet.</p>";
     return;
   }
 
-  history.forEach(function(link) {
+  history.innerHTML="";
 
-    const item = document.createElement("div");
-    item.className = "history-item";
+  links.forEach(item=>{
+    const url=typeof item==="string"?item:item.url;
+    let platform=typeof item==="string"?"Saved link":item.platform;
 
-    const text = document.createElement("p");
-    text.textContent = link;
+    const div=document.createElement("div");
+    div.className="history-item";
 
-    const copyButton = document.createElement("button");
-    copyButton.className = "copy";
-    copyButton.textContent = "Copy Link";
+    const small=document.createElement("small");
+    small.textContent=platform;
 
-    copyButton.onclick = function() {
-      copyLink(link);
-    };
+    const linkText=document.createElement("div");
+    linkText.textContent=url;
 
-    item.appendChild(text);
-    item.appendChild(copyButton);
-    box.appendChild(item);
+    const copy=document.createElement("button");
+    copy.textContent="Copy Link";
+    copy.onclick=()=>copyLink(url);
+
+    div.appendChild(small);
+    div.appendChild(linkText);
+    div.appendChild(copy);
+    history.appendChild(div);
   });
 }
 
-async function copyLink(link) {
-
-  const message = document.getElementById("message");
-
-  try {
-    await navigator.clipboard.writeText(link);
-    message.textContent = "Link copied successfully!";
-  } catch (e) {
-    message.textContent = "Copy failed. Please copy manually.";
+async function copyLink(url){
+  try{
+    await navigator.clipboard.writeText(url);
+    document.getElementById("message").textContent="Link copied!";
+  }catch(e){
+    document.getElementById("message").textContent="Copy failed. Please copy manually.";
   }
 }
 
-function clearHistory() {
-
-  localStorage.removeItem("instagramHistory");
-  showHistory();
-
-  document.getElementById("message").textContent =
-    "History cleared successfully.";
+function clearHistory(){
+  if(confirm("Clear all saved links?")){
+    localStorage.removeItem("mediaLinkHistory");
+    showHistory();
+    document.getElementById("message").textContent="History cleared.";
+  }
 }
 
-function toggleDarkMode() {
-
+function toggleDarkMode(){
   document.body.classList.toggle("dark");
-
-  const isDark = document.body.classList.contains("dark");
-
-  localStorage.setItem("darkMode", isDark ? "on" : "off");
-
-  document.getElementById("darkButton").textContent =
-    isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  const dark=document.body.classList.contains("dark");
+  localStorage.setItem("darkMode",dark?"on":"off");
+  document.getElementById("theme").textContent=
+    dark?"☀️ Light Mode":"🌙 Dark Mode";
 }
 
-if (localStorage.getItem("darkMode") === "on") {
+if(localStorage.getItem("darkMode")==="on"){
   document.body.classList.add("dark");
-  document.getElementById("darkButton").textContent = "☀️ Light Mode";
+  document.getElementById("theme").textContent="☀️ Light Mode";
 }
 
 showHistory();
-
 </script>
 
 </body>

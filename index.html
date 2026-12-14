@@ -1,256 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Instagram Downloader</title>
-<meta name="description" content="Instagram, X and YouTube link manager. Save and organize your media links easily.">
+const express = require("express");
+const path = require("path");
 
-<meta name="google-site-verification" content="JSCueEpXxA9yhwzmzwcTkfUjFSlW-ygTZfY4a_iieME" />
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#10152d,#252d59);
- color:white;min-height:100vh;transition:.3s;
-}
-body.light{background:#eef1ff;color:#202442}
-.container{max-width:650px;margin:25px auto}
-.header{text-align:center;margin-bottom:28px}
-.logo{
- display:inline-block;padding:12px 20px;border-radius:15px;
- background:linear-gradient(120deg,#7657ff,#e64ba8);
- font-size:20px;font-weight:bold;
-}
-h1{font-size:29px;margin:16px 0 8px}
-.subtitle{color:#c5c9e8}
-.light .subtitle{color:#626987}
-.top{text-align:right;margin-bottom:15px}
-button{
- cursor:pointer;border:0;border-radius:10px;
- padding:12px 16px;font-weight:bold
-}
-.theme{background:#343c67;color:white}
-.card{
- background:#202849;border:1px solid #46517e;
- border-radius:18px;padding:20px;margin-bottom:18px;
- box-shadow:0 8px 25px #0002;
-}
-.light .card{background:white;border-color:#dce1fa;color:#202442}
-.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.platform{
- text-align:center;padding:16px 5px;border-radius:14px;
- background:#303c68;border:1px solid #59669b;font-weight:bold;
-}
-.light .platform{background:#f0f1ff;border-color:#dce0ff}
-.platform span{display:block;font-size:25px;margin-bottom:8px}
-input{
- width:100%;padding:16px;border-radius:10px;
- border:1px solid #59669b;background:#121a37;
- color:white;font-size:15px;margin:12px 0;
-}
-.light input{background:white;color:#222;border-color:#ccc}
-.save{
- width:100%;color:white;font-size:16px;
- background:linear-gradient(100deg,#7058ff,#df49aa);
-}
-#message{text-align:center;min-height:20px;color:#b8f5d0;font-size:14px}
-.light #message{color:#16844b}
-.history-item{
- padding:14px;background:#303c68;border-radius:12px;
- margin:12px 0;overflow-wrap:anywhere;
-}
-.light .history-item{background:#f0f1ff}
-.history-item small{display:block;color:#c3c9e7;margin-bottom:8px}
-.light .history-item small{color:#555}
-.history-item button{margin:10px 5px 0 0;background:#7058ff;color:white}
-.clear{background:#d94b58;color:white;width:100%;margin-top:10px}
-footer{text-align:center;font-size:13px;color:#c4c9e3;line-height:2;margin-top:25px}
-.light footer{color:#555}
-footer a{color:#b7aaff;text-decoration:none;margin:0 4px}
-.light footer a{color:#5745c9}
-.note{text-align:center;font-size:12px;color:#aeb5d5;margin-top:20px}
-.light .note{color:#666}
-</style>
-</head>
+app.use(express.json({ limit: "10kb" }));
+app.use(express.static(__dirname));
 
-<body>
-<div class="container">
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "online",
+    message: "Instagram Downloader API is ready"
+  });
+});
 
-<div class="top">
-<button class="theme" id="theme" onclick="toggleTheme()">☀️ Light Mode</button>
-</div>
+app.post("/api/download", (req, res) => {
+  const { url } = req.body || {};
 
-<header class="header">
-<div class="logo">📥 INSTAGRAM DOWNLOADER</div>
-<h1>Instagram, X & YouTube</h1>
-<p class="subtitle">Simple Multi-Platform Link Manager</p>
-</header>
-
-<div class="card">
-<h3>🌐 Supported Platforms</h3>
-<div class="platforms">
-<div class="platform"><span>📸</span>Instagram</div>
-<div class="platform"><span>𝕏</span>X / Twitter</div>
-<div class="platform"><span>▶️</span>YouTube</div>
-</div>
-</div>
-
-<div class="card">
-<h3>🔗 Save Your Link</h3>
-<input type="url" id="url" placeholder="Paste your platform link here">
-<button class="save" onclick="saveLink()">＋ Save Link</button>
-<p id="message"></p>
-</div>
-
-<div class="card">
-<h3>📁 Your Link History</h3>
-<div id="history"></div>
-<button class="clear" onclick="clearHistory()">Clear All History</button>
-</div>
-
-<footer>
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a> |
-<a href="contact.html">Contact</a>
-<p>© 2026 Instagram Downloader</p>
-</footer>
-
-<p class="note">
-Independent link manager. Not affiliated with Instagram, X or YouTube.
-Use only links and media you are authorized to access.
-Actual media downloading is not connected yet.
-</p>
-
-</div>
-
-<script>
-function getHistory(){
- try{
-  let data=JSON.parse(localStorage.getItem("mediaLinkHistory"));
-  if(Array.isArray(data))return data;
-
-  let old=JSON.parse(localStorage.getItem("instagramHistory"))||[];
-  if(Array.isArray(old)){
-   localStorage.setItem("mediaLinkHistory",JSON.stringify(old));
-   return old;
-  }
-  return [];
- }catch(e){return []}
-}
-
-function identifyPlatform(host){
- if(["instagram.com","www.instagram.com"].includes(host))return "Instagram";
- if(["x.com","www.x.com","twitter.com","www.twitter.com"].includes(host))return "X / Twitter";
- if(["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(host))return "YouTube";
- return null;
-}
-
-function saveLink(){
- let input=document.getElementById("url");
- let msg=document.getElementById("message");
- let value=input.value.trim();
-
- if(!value){msg.textContent="Please paste a link.";return;}
-
- try{
-  let parsed=new URL(value);
-  if(parsed.protocol!=="https:"){
-   msg.textContent="Please use an HTTPS link.";
-   return;
+  if (!url) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide a media URL."
+    });
   }
 
-  let platform=identifyPlatform(parsed.hostname.toLowerCase());
-  if(!platform){
-   msg.textContent="Only Instagram, X and YouTube links are allowed.";
-   return;
+  try {
+    const parsed = new URL(url);
+
+    const allowed = [
+      "instagram.com",
+      "www.instagram.com"
+    ];
+
+    if (
+      parsed.protocol !== "https:" ||
+      !allowed.includes(parsed.hostname)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Instagram URL."
+      });
+    }
+
+    return res.status(501).json({
+      success: false,
+      message: "Media downloading is not connected yet. An authorized media provider is required."
+    });
+
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid URL."
+    });
   }
+});
 
-  let links=getHistory();
-  links=links.filter(item=>(typeof item==="string"?item:item.url)!==parsed.href);
-  links.unshift({url:parsed.href,platform:platform});
-  links=links.slice(0,20);
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
-  localStorage.setItem("mediaLinkHistory",JSON.stringify(links));
-  msg.textContent=platform+" link saved! Media downloading is not connected.";
-  input.value="";
-  showHistory();
-
- }catch(e){
-  msg.textContent="Please enter a valid link.";
- }
-}
-
-function showHistory(){
- let box=document.getElementById("history");
- let links=getHistory();
- box.innerHTML="";
-
- if(!links.length){
-  box.textContent="No links saved yet.";
-  return;
- }
-
- links.forEach(item=>{
-  let url=typeof item==="string"?item:item.url;
-  let platform=typeof item==="string"?"Saved Link":item.platform;
-
-  let div=document.createElement("div");
-  div.className="history-item";
-
-  let small=document.createElement("small");
-  small.textContent=platform;
-
-  let text=document.createElement("div");
-  text.textContent=url;
-
-  let copy=document.createElement("button");
-  copy.textContent="Copy Link";
-  copy.onclick=()=>copyLink(url);
-
-  div.append(small,text,copy);
-  box.appendChild(div);
- });
-}
-
-async function copyLink(url){
- try{
-  await navigator.clipboard.writeText(url);
-  document.getElementById("message").textContent="Link copied!";
- }catch(e){
-  document.getElementById("message").textContent="Copy failed. Copy manually.";
- }
-}
-
-function clearHistory(){
- if(confirm("Clear all saved links?")){
-  localStorage.removeItem("mediaLinkHistory");
-  localStorage.removeItem("instagramHistory");
-
-  document.getElementById("history").textContent="No links saved yet.";
-  document.getElementById("message").textContent="History cleared.";
- }
-}
-
-function toggleTheme(){
- document.body.classList.toggle("light");
- let light=document.body.classList.contains("light");
- localStorage.setItem("mamaTheme",light?"light":"dark");
- document.getElementById("theme").textContent=light?"🌙 Dark Mode":"☀️ Light Mode";
-}
-
-if(localStorage.getItem("mamaTheme")==="light"){
- document.body.classList.add("light");
- document.getElementById("theme").textContent="🌙 Dark Mode";
-}
-
-showHistory();
-</script>
-
-</body>
-</html>
-
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

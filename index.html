@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Downloader</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f0ff;
+      color: #242033;
+    }
+
+    header {
+      background: #7138d8;
+      color: white;
+      text-align: center;
+      padding: 22px 10px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 65px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 20px #0001;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #7138d8;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Instagram Downloader</h2>
+  </header>
+
+  <div class="container">
+    <h2>Download Instagram Videos</h2>
+    <p>Paste your Instagram video link below.</p>
+
+    <input id="url" type="url"
+      placeholder="Paste Instagram link here">
+
+    <button onclick="downloadVideo()">Download</button>
+
+    <p id="message"></p>
+  </div>
+
+  <footer>
+    <p>Independent website. Not affiliated with Instagram.</p>
+  </footer>
+
+  <script>
+    function downloadVideo() {
+      const url = document.getElementById("url").value.trim();
+      const message = document.getElementById("message");
+
+      if (!url.includes("instagram.com/")) {
+        message.textContent = "Please enter a valid Instagram link.";
+        return;
+      }
+
+      message.textContent =
+        "Demo only. Download functionality is not connected yet.";
+    }
+  </script>
+</body>
+</html>

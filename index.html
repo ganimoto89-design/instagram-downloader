@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,9 @@
 <title>Instagram Downloader</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -25,7 +26,7 @@ header {
 
 .container {
   max-width: 450px;
-  margin: 55px auto;
+  margin: 35px auto;
   padding: 25px;
   background: white;
   border-radius: 15px;
@@ -44,14 +45,19 @@ input {
 
 button {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   border: 0;
   border-radius: 8px;
   background: #7138d8;
   color: white;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 8px;
+}
+
+.clear {
+  background: #dc3545;
 }
 
 .types {
@@ -74,6 +80,20 @@ button {
   font-size: 14px;
 }
 
+.history-box {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.history-item {
+  background: #f5f0ff;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
 footer {
   text-align: center;
   color: #777;
@@ -94,11 +114,12 @@ footer a {
 
 <header>
   <h2>Instagram Downloader</h2>
+  <p>Simple Instagram Link Manager</p>
 </header>
 
 <div class="container">
 
-  <h2>Download Instagram Media</h2>
+  <h2>Instagram Media</h2>
   <p>Paste your Instagram link below</p>
 
   <div class="types">
@@ -112,16 +133,24 @@ footer a {
     id="url"
     type="url"
     placeholder="Paste Instagram link here"
-    required
   >
 
   <button onclick="downloadMedia()">Continue</button>
 
   <p id="message"></p>
 
+  <div class="history-box">
+    <h3>Download History</h3>
+    <div id="history"></div>
+    <button class="clear" onclick="clearHistory()">
+      Clear History
+    </button>
+  </div>
+
 </div>
 
 <footer>
+
   <p>
     <a href="about.html">About Us</a> |
     <a href="privacy.html">Privacy Policy</a> |
@@ -130,10 +159,20 @@ footer a {
   </p>
 
   <p>Independent website. Not affiliated with Instagram.</p>
-  <p>Only use content you own or have permission to download.</p>
+  <p>Only use content you own or have permission to access.</p>
+
 </footer>
 
 <script>
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("instagramHistory")) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
 function downloadMedia() {
 
   const url = document.getElementById("url").value.trim();
@@ -145,6 +184,7 @@ function downloadMedia() {
   }
 
   try {
+
     const parsed = new URL(url);
 
     if (
@@ -155,14 +195,67 @@ function downloadMedia() {
       return;
     }
 
-    message.textContent =
-      "Link received. Authorized download support is not connected yet.";
+    let history = getHistory();
 
-  } catch(e) {
+    history.unshift(url);
+    history = [...new Set(history)].slice(0, 20);
+
+    localStorage.setItem(
+      "instagramHistory",
+      JSON.stringify(history)
+    );
+
+    message.textContent =
+      "Link saved! Authorized download support is not connected yet.";
+
+    document.getElementById("url").value = "";
+
+    showHistory();
+
+  } catch (e) {
+
     message.textContent = "Please enter a valid Instagram link.";
+
   }
 }
+
+function showHistory() {
+
+  const history = getHistory();
+  const box = document.getElementById("history");
+
+  box.innerHTML = "";
+
+  if (history.length === 0) {
+    box.textContent = "No history yet.";
+    return;
+  }
+
+  history.forEach(function(link) {
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.textContent = link;
+
+    box.appendChild(item);
+
+  });
+}
+
+function clearHistory() {
+
+  localStorage.removeItem("instagramHistory");
+  showHistory();
+
+  document.getElementById("message").textContent =
+    "History cleared successfully.";
+
+}
+
+showHistory();
+
 </script>
 
 </body>
 </html>
+

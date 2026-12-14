@@ -6,9 +6,7 @@
 <title>Instagram Downloader</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -45,15 +43,19 @@ input {
 
 button {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border: 0;
   border-radius: 8px;
   background: #7138d8;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
   margin-top: 8px;
+}
+
+.copy {
+  background: #198754;
 }
 
 .clear {
@@ -88,7 +90,7 @@ button {
 .history-item {
   background: #f5f0ff;
   padding: 12px;
-  margin: 10px 0;
+  margin: 12px 0;
   border-radius: 8px;
   overflow-wrap: anywhere;
   font-size: 13px;
@@ -142,6 +144,7 @@ footer a {
   <div class="history-box">
     <h3>Download History</h3>
     <div id="history"></div>
+
     <button class="clear" onclick="clearHistory()">
       Clear History
     </button>
@@ -150,7 +153,6 @@ footer a {
 </div>
 
 <footer>
-
   <p>
     <a href="about.html">About Us</a> |
     <a href="privacy.html">Privacy Policy</a> |
@@ -160,14 +162,15 @@ footer a {
 
   <p>Independent website. Not affiliated with Instagram.</p>
   <p>Only use content you own or have permission to access.</p>
-
 </footer>
 
 <script>
 
 function getHistory() {
   try {
-    return JSON.parse(localStorage.getItem("instagramHistory")) || [];
+    return JSON.parse(
+      localStorage.getItem("instagramHistory")
+    ) || [];
   } catch (e) {
     return [];
   }
@@ -184,7 +187,6 @@ function downloadMedia() {
   }
 
   try {
-
     const parsed = new URL(url);
 
     if (
@@ -213,9 +215,7 @@ function downloadMedia() {
     showHistory();
 
   } catch (e) {
-
     message.textContent = "Please enter a valid Instagram link.";
-
   }
 }
 
@@ -231,15 +231,39 @@ function showHistory() {
     return;
   }
 
-  history.forEach(function(link) {
+  history.forEach(function(link, index) {
 
     const item = document.createElement("div");
     item.className = "history-item";
-    item.textContent = link;
 
+    const text = document.createElement("p");
+    text.textContent = link;
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "copy";
+    copyButton.textContent = "Copy Link";
+
+    copyButton.onclick = function() {
+      copyLink(link);
+    };
+
+    item.appendChild(text);
+    item.appendChild(copyButton);
     box.appendChild(item);
 
   });
+}
+
+async function copyLink(link) {
+
+  const message = document.getElementById("message");
+
+  try {
+    await navigator.clipboard.writeText(link);
+    message.textContent = "Link copied successfully!";
+  } catch (e) {
+    message.textContent = "Copy failed. Please copy the link manually.";
+  }
 }
 
 function clearHistory() {
@@ -249,7 +273,6 @@ function clearHistory() {
 
   document.getElementById("message").textContent =
     "History cleared successfully.";
-
 }
 
 showHistory();

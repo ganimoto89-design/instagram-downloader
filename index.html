@@ -51,6 +51,7 @@ button {
   color: white;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .types {
@@ -111,6 +112,7 @@ footer a {
     id="url"
     type="url"
     placeholder="Paste Instagram link here"
+    required
   >
 
   <button onclick="downloadMedia()">Continue</button>
@@ -120,7 +122,6 @@ footer a {
 </div>
 
 <footer>
-
   <p>
     <a href="about.html">About Us</a> |
     <a href="privacy.html">Privacy Policy</a> |
@@ -130,7 +131,6 @@ footer a {
 
   <p>Independent website. Not affiliated with Instagram.</p>
   <p>Only use content you own or have permission to download.</p>
-
 </footer>
 
 <script>
@@ -139,13 +139,17 @@ function downloadMedia() {
   const url = document.getElementById("url").value.trim();
   const message = document.getElementById("message");
 
-  try {
+  if (!url) {
+    message.textContent = "Please paste an Instagram link.";
+    return;
+  }
 
+  try {
     const parsed = new URL(url);
 
     if (
-      parsed.hostname !== "instagram.com" &&
-      parsed.hostname !== "www.instagram.com"
+      parsed.protocol !== "https:" ||
+      !["instagram.com", "www.instagram.com"].includes(parsed.hostname)
     ) {
       message.textContent = "Please enter a valid Instagram link.";
       return;
@@ -155,9 +159,7 @@ function downloadMedia() {
       "Link received. Authorized download support is not connected yet.";
 
   } catch(e) {
-
     message.textContent = "Please enter a valid Instagram link.";
-
   }
 }
 </script>

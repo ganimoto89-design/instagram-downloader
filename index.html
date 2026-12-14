@@ -5,57 +5,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Instagram Downloader</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f5f0ff;color:#242033}
-header{background:#7138d8;color:white;text-align:center;padding:24px}
-.container{max-width:450px;margin:55px auto;padding:25px;background:white;border-radius:15px;text-align:center;box-shadow:0 5px 20px #0001}
-input{width:100%;padding:15px;border:1px solid #ccc;border-radius:8px;margin:15px 0;font-size:15px}
-button{width:100%;padding:15px;border:0;border-radius:8px;background:#7138d8;color:white;font-size:17px;font-weight:bold}
-.types{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
-.types span{background:#eee5ff;padding:10px 14px;border-radius:20px;font-size:14px}
-#message{margin-top:15px;font-size:14px}
-footer{text-align:center;color:#777;font-size:13px;padding:15px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f0ff;
+  color: #242033;
+}
+
+header {
+  background: #7138d8;
+  color: white;
+  text-align: center;
+  padding: 24px;
+}
+
+.container {
+  max-width: 450px;
+  margin: 55px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0001;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #7138d8;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.types {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.types span {
+  background: #eee5ff;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  padding: 20px;
+}
+
+footer a {
+  color: #7138d8;
+  text-decoration: none;
+  margin: 5px;
+}
 </style>
 </head>
+
 <body>
-<header><h2>Instagram Downloader</h2></header>
+
+<header>
+  <h2>Instagram Downloader</h2>
+</header>
+
 <div class="container">
-<h2>Download Instagram Media</h2>
-<p>Paste your Instagram link below</p>
-<div class="types">
-<span>Reels</span>
-<span>Videos</span>
-<span>Photos</span>
-<span>Carousel</span>
+
+  <h2>Download Instagram Media</h2>
+  <p>Paste your Instagram link below</p>
+
+  <div class="types">
+    <span>Reels</span>
+    <span>Videos</span>
+    <span>Photos</span>
+    <span>Carousel</span>
+  </div>
+
+  <input
+    id="url"
+    type="url"
+    placeholder="Paste Instagram link here"
+  >
+
+  <button onclick="downloadMedia()">Continue</button>
+
+  <p id="message"></p>
+
 </div>
-<input id="url" type="url" placeholder="Paste Instagram link here">
-<button onclick="downloadMedia()">Continue</button>
-<p id="message"></p>
-</div>
+
 <footer>
-<p>Independent website. Not affiliated with Instagram.</p>
-<p>Only use content you own or have permission to download.</p>
+
+  <p>
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms & Conditions</a> |
+    <a href="contact.html">Contact Us</a>
+  </p>
+
+  <p>Independent website. Not affiliated with Instagram.</p>
+  <p>Only use content you own or have permission to download.</p>
+
 </footer>
+
 <script>
-function downloadMedia(){
-const url=document.getElementById("url").value.trim();
-const message=document.getElementById("message");
-try{
-const parsed=new URL(url);
-if(!["instagram.com","www.instagram.com"].includes(parsed.hostname)){
-message.textContent="Please enter a valid Instagram link.";
-return;
-}
-message.textContent="Link received. Authorized download support is not connected yet.";
-}catch(e){
-message.textContent="Please enter a valid Instagram link.";
-}
+function downloadMedia() {
+
+  const url = document.getElementById("url").value.trim();
+  const message = document.getElementById("message");
+
+  try {
+
+    const parsed = new URL(url);
+
+    if (
+      parsed.hostname !== "instagram.com" &&
+      parsed.hostname !== "www.instagram.com"
+    ) {
+      message.textContent = "Please enter a valid Instagram link.";
+      return;
+    }
+
+    message.textContent =
+      "Link received. Authorized download support is not connected yet.";
+
+  } catch(e) {
+
+    message.textContent = "Please enter a valid Instagram link.";
+
+  }
 }
 </script>
-</body><footer style="text-align:center;padding:20px;">
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms & Conditions</a> |
-<a href="contact.html">Contact Us</a>
-</footer>
+
+</body>
 </html>

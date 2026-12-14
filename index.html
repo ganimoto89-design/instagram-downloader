@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,6 +76,7 @@ footer a{color:#b7aaff;text-decoration:none;margin:0 4px}
 .light .note{color:#666}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -125,6 +125,7 @@ Independent link manager. Not affiliated with Instagram, X or YouTube.
 Use only links and media you are authorized to access.
 Actual media downloading is not connected yet.
 </p>
+
 </div>
 
 <script>
@@ -132,6 +133,7 @@ function getHistory(){
  try{
   let data=JSON.parse(localStorage.getItem("mediaLinkHistory"));
   if(Array.isArray(data))return data;
+
   let old=JSON.parse(localStorage.getItem("instagramHistory"))||[];
   if(Array.isArray(old)){
    localStorage.setItem("mediaLinkHistory",JSON.stringify(old));
@@ -157,10 +159,16 @@ function saveLink(){
 
  try{
   let parsed=new URL(value);
-  if(parsed.protocol!=="https:"){msg.textContent="Please use an HTTPS link.";return;}
+  if(parsed.protocol!=="https:"){
+   msg.textContent="Please use an HTTPS link.";
+   return;
+  }
 
   let platform=identifyPlatform(parsed.hostname.toLowerCase());
-  if(!platform){msg.textContent="Only Instagram, X and YouTube links are allowed.";return;}
+  if(!platform){
+   msg.textContent="Only Instagram, X and YouTube links are allowed.";
+   return;
+  }
 
   let links=getHistory();
   links=links.filter(item=>(typeof item==="string"?item:item.url)!==parsed.href);
@@ -171,7 +179,10 @@ function saveLink(){
   msg.textContent=platform+" link saved! Media downloading is not connected.";
   input.value="";
   showHistory();
- }catch(e){msg.textContent="Please enter a valid link.";}
+
+ }catch(e){
+  msg.textContent="Please enter a valid link.";
+ }
 }
 
 function showHistory(){
@@ -179,16 +190,21 @@ function showHistory(){
  let links=getHistory();
  box.innerHTML="";
 
- if(!links.length){box.textContent="No links saved yet.";return;}
+ if(!links.length){
+  box.textContent="No links saved yet.";
+  return;
+ }
 
  links.forEach(item=>{
   let url=typeof item==="string"?item:item.url;
   let platform=typeof item==="string"?"Saved Link":item.platform;
+
   let div=document.createElement("div");
   div.className="history-item";
 
   let small=document.createElement("small");
   small.textContent=platform;
+
   let text=document.createElement("div");
   text.textContent=url;
 
@@ -213,7 +229,9 @@ async function copyLink(url){
 function clearHistory(){
  if(confirm("Clear all saved links?")){
   localStorage.removeItem("mediaLinkHistory");
-  showHistory();
+  localStorage.removeItem("instagramHistory");
+
+  document.getElementById("history").textContent="No links saved yet.";
   document.getElementById("message").textContent="History cleared.";
  }
 }
@@ -229,7 +247,10 @@ if(localStorage.getItem("mamaTheme")==="light"){
  document.body.classList.add("light");
  document.getElementById("theme").textContent="🌙 Dark Mode";
 }
+
 showHistory();
 </script>
+
 </body>
 </html>
+

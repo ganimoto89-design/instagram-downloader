@@ -4,100 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instagram Downloader</title>
-<meta name="description" content="Instagram Downloader for managing Instagram media links. Use only content you own or have permission to access.">
+<title>Instagram Downloader - Premium</title>
+<meta name="description" content="Instagram Downloader for Instagram Reels and posts. Use media you own or have permission to download.">
 <meta name="robots" content="index, follow">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f5f5f9;
-  color: #222;
+  background: #080808;
+  color: #ffffff;
 }
 
 header {
-  background: white;
-  padding: 20px;
+  padding: 22px 15px;
   text-align: center;
-  border-bottom: 1px solid #ddd;
+  background: #111111;
+  border-bottom: 1px solid #292929;
 }
 
 header h1 {
-  color: #d62976;
   margin: 0;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+header span {
+  color: #ff3030;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 18px 35px;
+}
+
+.hero h2 {
+  font-size: 34px;
+  margin: 0 0 15px;
+}
+
+.hero h2 span {
+  color: #ff3030;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.7;
 }
 
 .container {
-  max-width: 650px;
-  margin: 40px auto;
+  max-width: 680px;
+  margin: auto;
   padding: 15px;
 }
 
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #00000010;
+.downloader {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 30px 22px;
   text-align: center;
+  box-shadow: 0 0 25px #ff202015;
 }
 
-h2 { color: #333; }
-
-p {
-  line-height: 1.6;
-  color: #666;
+.downloader h3 {
+  font-size: 22px;
+  margin-top: 0;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  padding: 17px;
+  margin: 18px 0;
+  background: #080808;
+  border: 1px solid #444;
+  border-radius: 9px;
+  color: white;
   font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ff3030;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  background: #d62976;
+  padding: 16px;
+  background: #e52323;
   color: white;
-  border: 0;
-  border-radius: 8px;
-  font-size: 16px;
+  border: none;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
+  transition: .2s;
 }
 
-button:disabled { opacity: .6; }
+button:hover {
+  background: #ff3838;
+}
+
+button:disabled {
+  opacity: .6;
+}
 
 #message {
-  margin-top: 15px;
+  color: #ff7777;
+  margin-top: 18px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.feature {
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 18px 8px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.feature h4 {
+  color: #ff3838;
+  margin: 5px 0;
+}
+
+.feature p {
+  color: #aaa;
+  font-size: 12px;
+}
+
 .info {
-  background: white;
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 10px;
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 23px;
+  border-radius: 12px;
+  margin-top: 25px;
+  line-height: 1.7;
+}
+
+.info h3 {
+  color: #ff3838;
+}
+
+.info p {
+  color: #bbb;
 }
 
 footer {
+  margin-top: 50px;
+  padding: 28px 12px;
   text-align: center;
-  padding: 25px 10px;
-  background: white;
-  margin-top: 40px;
-  font-size: 14px;
+  background: #111;
+  border-top: 1px solid #292929;
   line-height: 2;
+  font-size: 13px;
+  color: #999;
 }
 
 footer a {
-  color: #d62976;
+  color: #ff4545;
   text-decoration: none;
   margin: 0 5px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media(max-width: 500px) {
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -105,52 +198,82 @@ footer a {
 <body>
 
 <header>
-  <h1>Instagram Downloader</h1>
+  <h1>INSTA<span>DOWNLOAD</span></h1>
 </header>
+
+<section class="hero">
+  <h2>Download Instagram <span>Reels & Videos</span></h2>
+  <p>
+    Simple and clean Instagram link tool.<br>
+    Paste your Instagram link below.
+  </p>
+</section>
 
 <main class="container">
 
-<section class="card">
-  <h2>Instagram Video & Reel Downloader</h2>
-  <p>Paste your Instagram post or Reel link below.</p>
+  <section class="downloader">
+    <h3>Instagram Downloader</h3>
 
-  <input
-    type="url"
-    id="instagramUrl"
-    placeholder="Paste Instagram URL here"
-  >
+    <p style="color:#aaa">
+      Paste your Instagram post or Reel URL
+    </p>
 
-  <button id="downloadButton" onclick="downloadMedia()">
-    Download
-  </button>
+    <input
+      type="url"
+      id="instagramUrl"
+      placeholder="https://www.instagram.com/reel/..."
+      autocomplete="url"
+    >
 
-  <div id="message" role="status" aria-live="polite"></div>
-</section>
+    <button id="downloadButton" onclick="downloadMedia()">
+      DOWNLOAD NOW
+    </button>
 
-<section class="info">
-  <h3>How to use</h3>
-  <p>1. Copy an Instagram post or Reel link.</p>
-  <p>2. Paste the link above.</p>
-  <p>3. Press the Download button.</p>
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
 
-  <h3>Important Notice</h3>
-  <p>
-    Use only content that you own or have permission to download.
-    Respect copyright and Instagram rules.
-  </p>
-</section>
+  <section class="features">
+    <div class="feature">
+      <h4>Reels</h4>
+      <p>Instagram Reel links</p>
+    </div>
+
+    <div class="feature">
+      <h4>Videos</h4>
+      <p>Instagram video links</p>
+    </div>
+
+    <div class="feature">
+      <h4>Posts</h4>
+      <p>Instagram post links</p>
+    </div>
+  </section>
+
+  <section class="info">
+    <h3>How to use</h3>
+    <p>1. Copy an Instagram post or Reel link.</p>
+    <p>2. Paste the link in the input box.</p>
+    <p>3. Press Download Now.</p>
+
+    <h3>Important Notice</h3>
+    <p>
+      Download or use only content you own or have permission
+      to access. Respect copyright and Instagram rules.
+    </p>
+  </section>
 
 </main>
 
 <footer>
-  <a href="about.html">About Us</a> |
-  <a href="privacy.html">Privacy Policy</a> |
-  <a href="terms.html">Terms</a> |
-  <a href="contact.html">Contact Us</a>
+  <p>
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms</a> |
+    <a href="contact.html">Contact Us</a>
+  </p>
 
   <p>
-    Instagram Downloader is an independent website.
-    It is not affiliated with Instagram or Meta.
+    Independent website. Not affiliated with Instagram or Meta.
   </p>
 
   <p>© 2026 Instagram Downloader</p>
@@ -187,23 +310,29 @@ async function downloadMedia() {
   }
 
   button.disabled = true;
-  button.textContent = "Please wait...";
+  button.textContent = "PLEASE WAIT...";
+  message.textContent = "Checking your link...";
 
   try {
     const response = await fetch("/api/download", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({ url })
     });
 
     const result = await response.json();
-    message.textContent = result.message || "Download service unavailable.";
+
+    message.textContent =
+      result.message || "Download service is not available yet.";
+
   } catch (error) {
-    message.textContent = "Unable to connect to the server.";
+    message.textContent = "Unable to connect to server.";
   }
 
   button.disabled = false;
-  button.textContent = "Download";
+  button.textContent = "DOWNLOAD NOW";
 }
 </script>
 

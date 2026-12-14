@@ -3,256 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi Platform Link Manager</title>
+<title>Mama Link Hub</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;padding:20px;
-  font-family:Arial,sans-serif;
-  background:#f2f4f8;color:#222;
-  transition:.3s;
+ margin:0;padding:20px;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10152d,#252d59);
+ color:white;min-height:100vh;transition:.3s;
 }
-body.dark{background:#121212;color:#fff}
-.container{
-  max-width:600px;margin:30px auto;
-  padding:25px;border-radius:15px;
-  background:white;box-shadow:0 3px 15px #0001;
+body.light{background:#eef1ff;color:#202442}
+.container{max-width:650px;margin:25px auto}
+.header{text-align:center;margin-bottom:28px}
+.logo{
+ display:inline-block;padding:12px 20px;border-radius:15px;
+ background:linear-gradient(120deg,#7657ff,#e64ba8);
+ font-size:20px;font-weight:bold;
 }
-.dark .container{background:#222;box-shadow:none}
-h1{text-align:center;color:#405de6}
-.subtitle{text-align:center;color:#777}
-.dark .subtitle{color:#ccc}
-.top{text-align:right}
-button{
-  border:0;padding:12px 16px;
-  border-radius:8px;cursor:pointer;
-  background:#405de6;color:white;
-  font-weight:bold;
+h1{font-size:30px;margin:16px 0 8px}
+.subtitle{color:#c5c9e8}
+.light .subtitle{color:#626987}
+.top{text-align:right;margin-bottom:15px}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
+.theme{background:#343c67;color:white}
+.card{
+ background:#202849;border:1px solid #46517e;
+ border-radius:18px;padding:20px;margin-bottom:18px;
+ box-shadow:0 8px 25px #0002;
 }
-#theme{background:#333}
-.platforms{
-  display:flex;gap:8px;justify-content:center;
-  flex-wrap:wrap;margin:22px 0;
+.light .card{background:white;border-color:#dce1fa;color:#202442}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.platform{
+ text-align:center;padding:16px 5px;border-radius:14px;
+ background:#303c68;border:1px solid #59669b;
+ font-weight:bold;
 }
-.platforms span{
-  padding:9px 13px;border-radius:20px;
-  background:#e8eaff;color:#333;font-size:14px;
-}
-.dark .platforms span{background:#444;color:white}
+.light .platform{background:#f0f1ff;border-color:#dce0ff}
+.platform span{display:block;font-size:25px;margin-bottom:8px}
 input{
-  width:100%;padding:15px;
-  border:1px solid #ccc;border-radius:8px;
-  font-size:15px;margin:10px 0;
-  background:white;color:#222;
+ width:100%;padding:16px;border-radius:10px;
+ border:1px solid #59669b;background:#121a37;
+ color:white;font-size:15px;margin:12px 0;
 }
-.dark input{background:#333;color:white;border-color:#555}
-.save{width:100%;margin-top:8px}
-#message{text-align:center;min-height:22px;font-size:14px}
+.light input{background:white;color:#222;border-color:#ccc}
+.save{
+ width:100%;color:white;font-size:16px;
+ background:linear-gradient(100deg,#7058ff,#df49aa);
+}
+#message{text-align:center;min-height:20px;color:#b8f5d0;font-size:14px}
+.light #message{color:#16844b}
 .history-item{
-  padding:13px;margin:10px 0;
-  background:#f1f2f7;border-radius:8px;
-  overflow-wrap:anywhere;
+ padding:14px;background:#303c68;border-radius:12px;
+ margin:12px 0;overflow-wrap:anywhere;
 }
-.dark .history-item{background:#333}
-.history-item small{display:block;color:#777;margin-bottom:7px}
-.dark .history-item small{color:#ccc}
-.history-item button{margin:5px 5px 0 0;padding:8px 12px}
-.clear{background:#d93025;margin-top:12px}
-footer{text-align:center;margin-top:30px;font-size:13px;line-height:2}
-footer a{color:#405de6;text-decoration:none;margin:0 5px}
-.dark footer a{color:#9baaff}
-.note{font-size:12px;color:#777;text-align:center;margin-top:18px}
-.dark .note{color:#bbb}
+.light .history-item{background:#f0f1ff}
+.history-item small{display:block;color:#c3c9e7;margin-bottom:8px}
+.light .history-item small{color:#555}
+.history-item button{margin:10px 5px 0 0;background:#7058ff;color:white}
+.clear{background:#d94b58;color:white;width:100%;margin-top:10px}
+footer{text-align:center;font-size:13px;color:#c4c9e3;line-height:2;margin-top:25px}
+.light footer{color:#555}
+footer a{color:#b7aaff;text-decoration:none;margin:0 4px}
+.light footer a{color:#5745c9}
+.note{text-align:center;font-size:12px;color:#aeb5d5;margin-top:20px}
+.light .note{color:#666}
 </style>
 </head>
 <body>
-
 <div class="container">
 
 <div class="top">
-<button id="theme" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button class="theme" id="theme" onclick="toggleTheme()">☀️ Light Mode</button>
 </div>
 
-<h1>Link Manager</h1>
+<header class="header">
+<div class="logo">✨ MAMA LINK HUB</div>
+<h1>All Your Links in One Place</h1>
 <p class="subtitle">Instagram • X • YouTube</p>
+</header>
 
+<div class="card">
+<h3>🌐 Supported Platforms</h3>
 <div class="platforms">
-<span>📸 Instagram</span>
-<span>𝕏 X / Twitter</span>
-<span>▶ YouTube</span>
+<div class="platform"><span>📸</span>Instagram</div>
+<div class="platform"><span>𝕏</span>X / Twitter</div>
+<div class="platform"><span>▶️</span>YouTube</div>
+</div>
 </div>
 
-<h3>Paste Your Link</h3>
-
-<input type="url" id="url"
-placeholder="Paste Instagram, X or YouTube link">
-
-<button class="save" onclick="saveLink()">Save Link</button>
-
+<div class="card">
+<h3>🔗 Save Your Link</h3>
+<input type="url" id="url" placeholder="Paste your platform link here">
+<button class="save" onclick="saveLink()">＋ Save Link</button>
 <p id="message"></p>
+</div>
 
-<hr>
-
-<h3>📁 Link History</h3>
+<div class="card">
+<h3>📁 Your Link History</h3>
 <div id="history"></div>
-
-<button class="clear" onclick="clearHistory()">Clear History</button>
+<button class="clear" onclick="clearHistory()">Clear All History</button>
+</div>
 
 <footer>
 <a href="about.html">About Us</a> |
 <a href="privacy.html">Privacy Policy</a> |
 <a href="terms.html">Terms</a> |
 <a href="contact.html">Contact</a>
-<p>Independent website. Not affiliated with Instagram, X or YouTube.</p>
+<p>© 2026 Mama Link Hub</p>
 </footer>
 
 <p class="note">
-Use only links and media you own or are authorized to access.
-This website saves links; media downloading is not connected.
+Independent link manager. Not affiliated with Instagram, X or YouTube.
+Only save links you are authorized to use. Media downloading is not connected.
 </p>
-
 </div>
 
 <script>
 function getHistory(){
-  try{
-    let current=JSON.parse(localStorage.getItem("mediaLinkHistory"));
-    if(Array.isArray(current)) return current;
-
-    let old=JSON.parse(localStorage.getItem("instagramHistory")) || [];
-    if(Array.isArray(old)){
-      localStorage.setItem("mediaLinkHistory",JSON.stringify(old));
-      return old;
-    }
-    return [];
-  }catch(e){return []}
+ try{
+  let data=JSON.parse(localStorage.getItem("mediaLinkHistory"));
+  if(Array.isArray(data))return data;
+  let old=JSON.parse(localStorage.getItem("instagramHistory"))||[];
+  if(Array.isArray(old)){
+   localStorage.setItem("mediaLinkHistory",JSON.stringify(old));
+   return old;
+  }
+  return [];
+ }catch(e){return []}
 }
 
 function identifyPlatform(host){
-  if(host==="instagram.com" || host==="www.instagram.com")
-    return "Instagram";
-
-  if(["x.com","www.x.com","twitter.com","www.twitter.com"].includes(host))
-    return "X / Twitter";
-
-  if(["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(host))
-    return "YouTube";
-
-  return null;
+ if(["instagram.com","www.instagram.com"].includes(host))return "Instagram";
+ if(["x.com","www.x.com","twitter.com","www.twitter.com"].includes(host))return "X / Twitter";
+ if(["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(host))return "YouTube";
+ return null;
 }
 
 function saveLink(){
-  const input=document.getElementById("url");
-  const message=document.getElementById("message");
-  const value=input.value.trim();
+ let input=document.getElementById("url");
+ let msg=document.getElementById("message");
+ let value=input.value.trim();
 
-  if(!value){
-    message.textContent="Please paste a link first.";
-    return;
-  }
+ if(!value){msg.textContent="Please paste a link.";return;}
 
-  try{
-    const parsed=new URL(value);
+ try{
+  let parsed=new URL(value);
+  if(parsed.protocol!=="https:"){msg.textContent="Please use an HTTPS link.";return;}
 
-    if(parsed.protocol!=="https:"){
-      message.textContent="Please use a secure HTTPS link.";
-      return;
-    }
+  let platform=identifyPlatform(parsed.hostname.toLowerCase());
+  if(!platform){msg.textContent="Only Instagram, X and YouTube links are allowed.";return;}
 
-    const platform=identifyPlatform(parsed.hostname.toLowerCase());
+  let links=getHistory();
+  links=links.filter(item=>(typeof item==="string"?item:item.url)!==parsed.href);
+  links.unshift({url:parsed.href,platform:platform});
+  links=links.slice(0,20);
 
-    if(!platform){
-      message.textContent="Only Instagram, X and YouTube links are allowed.";
-      return;
-    }
-
-    let links=getHistory();
-    links=links.filter(item=>{
-      return (typeof item==="string"?item:item.url)!==parsed.href;
-    });
-
-    links.unshift({url:parsed.href,platform:platform});
-    links=links.slice(0,20);
-
-    localStorage.setItem("mediaLinkHistory",JSON.stringify(links));
-
-    message.textContent=platform+" link saved! Media downloading is not connected.";
-    input.value="";
-    showHistory();
-
-  }catch(e){
-    message.textContent="Please enter a valid link.";
-  }
+  localStorage.setItem("mediaLinkHistory",JSON.stringify(links));
+  msg.textContent=platform+" link saved! Media downloading is not connected.";
+  input.value="";
+  showHistory();
+ }catch(e){msg.textContent="Please enter a valid link.";}
 }
 
 function showHistory(){
-  const history=document.getElementById("history");
-  const links=getHistory();
+ let box=document.getElementById("history");
+ let links=getHistory();
+ box.innerHTML="";
 
-  if(links.length===0){
-    history.innerHTML="<p>No links saved yet.</p>";
-    return;
-  }
+ if(!links.length){box.textContent="No links saved yet.";return;}
 
-  history.innerHTML="";
+ links.forEach(item=>{
+  let url=typeof item==="string"?item:item.url;
+  let platform=typeof item==="string"?"Saved Link":item.platform;
+  let div=document.createElement("div");
+  div.className="history-item";
 
-  links.forEach(item=>{
-    const url=typeof item==="string"?item:item.url;
-    let platform=typeof item==="string"?"Saved link":item.platform;
+  let small=document.createElement("small");
+  small.textContent=platform;
+  let text=document.createElement("div");
+  text.textContent=url;
 
-    const div=document.createElement("div");
-    div.className="history-item";
+  let copy=document.createElement("button");
+  copy.textContent="Copy Link";
+  copy.onclick=()=>copyLink(url);
 
-    const small=document.createElement("small");
-    small.textContent=platform;
-
-    const linkText=document.createElement("div");
-    linkText.textContent=url;
-
-    const copy=document.createElement("button");
-    copy.textContent="Copy Link";
-    copy.onclick=()=>copyLink(url);
-
-    div.appendChild(small);
-    div.appendChild(linkText);
-    div.appendChild(copy);
-    history.appendChild(div);
-  });
+  div.append(small,text,copy);
+  box.appendChild(div);
+ });
 }
 
 async function copyLink(url){
-  try{
-    await navigator.clipboard.writeText(url);
-    document.getElementById("message").textContent="Link copied!";
-  }catch(e){
-    document.getElementById("message").textContent="Copy failed. Please copy manually.";
-  }
+ try{
+  await navigator.clipboard.writeText(url);
+  document.getElementById("message").textContent="Link copied!";
+ }catch(e){
+  document.getElementById("message").textContent="Copy failed. Copy manually.";
+ }
 }
 
 function clearHistory(){
-  if(confirm("Clear all saved links?")){
-    localStorage.removeItem("mediaLinkHistory");
-    showHistory();
-    document.getElementById("message").textContent="History cleared.";
-  }
+ if(confirm("Clear all saved links?")){
+  localStorage.removeItem("mediaLinkHistory");
+  showHistory();
+  document.getElementById("message").textContent="History cleared.";
+ }
 }
 
-function toggleDarkMode(){
-  document.body.classList.toggle("dark");
-  const dark=document.body.classList.contains("dark");
-  localStorage.setItem("darkMode",dark?"on":"off");
-  document.getElementById("theme").textContent=
-    dark?"☀️ Light Mode":"🌙 Dark Mode";
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ let light=document.body.classList.contains("light");
+ localStorage.setItem("mamaTheme",light?"light":"dark");
+ document.getElementById("theme").textContent=light?"🌙 Dark Mode":"☀️ Light Mode";
 }
 
-if(localStorage.getItem("darkMode")==="on"){
-  document.body.classList.add("dark");
-  document.getElementById("theme").textContent="☀️ Light Mode";
+if(localStorage.getItem("mamaTheme")==="light"){
+ document.body.classList.add("light");
+ document.getElementById("theme").textContent="🌙 Dark Mode";
 }
-
 showHistory();
 </script>
-
 </body>
 </html>
 

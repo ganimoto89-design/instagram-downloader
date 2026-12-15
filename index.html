@@ -5,262 +5,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INSTA DOWNLOAD</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:18px;
- background:#080808;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:20px
 }
-.container{
- max-width:480px;
- margin:25px auto;
- padding:24px;
- background:#151515;
- border:1px solid #e50920;
- border-radius:18px;
- text-align:center;
+.container{max-width:480px;margin:25px auto}
+h1{color:#ff3030;font-size:32px}
+.subtitle{color:#bbb}
+.card{
+ background:#171717;padding:22px;
+ border:1px solid #333;border-radius:16px;
+ margin:20px 0
 }
-h1{color:#ff3030;font-size:29px}
-h2{font-size:19px;color:#ff5252;margin-top:28px}
-p{color:#aaa;font-size:14px;line-height:1.5}
-input[type="url"]{
- width:100%;
- padding:15px;
- background:#080808;
- border:1px solid #444;
- border-radius:9px;
- color:white;
- margin:12px 0;
+input[type=text]{
+ width:100%;padding:15px;border-radius:9px;
+ border:1px solid #555;background:#080808;
+ color:white;font-size:15px
 }
-button,.upload-label{
- display:block;
- width:100%;
- padding:15px;
- margin-top:13px;
- background:#e50920;
- color:white;
- border:0;
- border-radius:9px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
+button{
+ width:100%;padding:15px;margin-top:13px;
+ border:0;border-radius:9px;
+ background:#e32636;color:white;
+ font-weight:bold;font-size:16px
 }
-.upload-label{background:#292929}
-button:disabled{opacity:.5}
-#reelPreview{
- display:none;
- margin-top:18px;
-}
-iframe{
- width:100%;
- height:440px;
- border:0;
- border-radius:10px;
- background:white;
-}
-#videoPreview{
- display:none;
- width:100%;
- max-height:420px;
- margin-top:18px;
- background:black;
- border-radius:10px;
-}
-.section{
- margin-top:25px;
- padding-top:15px;
- border-top:1px solid #333;
-}
-#message{
- color:#ff7777;
- font-size:13px;
- margin-top:15px;
- overflow-wrap:anywhere;
-}
-.footer{
- color:#777;
- font-size:12px;
- margin-top:25px;
- line-height:1.6;
-}
+button:active{opacity:.8}
+input[type=file]{width:100%;margin-top:15px}
+video{width:100%;margin-top:15px;border-radius:10px}
+#message{color:#ff7777;margin-top:12px}
+iframe{width:100%;border:0;margin-top:15px}
+footer{color:#888;font-size:12px;margin-top:30px}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <h1>INSTA DOWNLOAD</h1>
-<p>Instagram Reel Preview & Video Download</p>
+<p class="subtitle">Instagram Reel Preview & Authorized Downloads</p>
 
-<div class="section">
-<h2>Instagram Reel Preview</h2>
-
-<input
- type="url"
- id="reelUrl"
- placeholder="Paste Instagram Reel URL"
->
-
-<button onclick="previewReel()">
-PREVIEW REEL
-</button>
-
-<div id="reelPreview"></div>
+<div class="card">
+<h3>Instagram Reel Preview</h3>
+<input id="reelUrl" type="text"
+placeholder="Paste Instagram Reel URL">
+<button onclick="previewReel()">PREVIEW REEL</button>
+<div id="message"></div>
+<div id="preview"></div>
 </div>
 
-<div class="section">
-<h2>Mobile Video Download</h2>
-
-<label class="upload-label" for="videoFile">
-SELECT VIDEO FROM GALLERY
-</label>
-
-<input
- type="file"
- id="videoFile"
- accept="video/*"
- hidden
->
-
-<video
- id="videoPreview"
- controls
- playsinline
-></video>
-
-<button id="downloadButton" onclick="downloadVideo()" disabled>
-DOWNLOAD VIDEO
-</button>
-
+<div class="card">
+<h3>Download Your Own Videos</h3>
+<p>Select a video from your mobile gallery</p>
+<input id="videoFile" type="file" accept="video/*">
+<video id="videoPreview" controls hidden></video>
+<button onclick="downloadVideo()">DOWNLOAD VIDEO</button>
+<div id="downloadMessage"></div>
 </div>
 
-<div id="message">
-Paste a Reel URL or select a video from your gallery.
-</div>
-
-<div class="footer">
+<footer>
+Please download only videos you own or have permission to use.<br><br>
 Independent website. Not affiliated with Instagram or Meta.
-<br>
-Use only videos you own or have permission to download.
-</div>
-
+</footer>
 </div>
 
 <script>
-
-const message = document.getElementById("message");
+let selectedVideo = null;
+let videoUrl = null;
 
 function previewReel(){
+ const url=document.getElementById("reelUrl").value.trim();
+ const message=document.getElementById("message");
+ const preview=document.getElementById("preview");
 
- const value = document.getElementById("reelUrl").value.trim();
- const preview = document.getElementById("reelPreview");
-
- preview.innerHTML = "";
- preview.style.display = "none";
+ preview.innerHTML="";
+ message.textContent="";
 
  try{
+  const parsed=new URL(url);
+  const host=parsed.hostname.toLowerCase();
 
-  const url = new URL(value);
-
-  if(
-   url.protocol !== "https:" ||
-   !["instagram.com","www.instagram.com"].includes(url.hostname)
-  ){
-   throw new Error("Enter a valid Instagram URL.");
+  if(!["instagram.com","www.instagram.com","m.instagram.com"].includes(host)){
+   throw new Error("Invalid Instagram URL");
   }
 
-  const match = url.pathname.match(
-   /^\/(reel|p|tv)\/([A-Za-z0-9_-]+)\/?/
-  );
+  const match=parsed.pathname.match(/^\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
 
-  if(!match){
-   throw new Error("Invalid Reel or Post link.");
-  }
+  if(!match) throw new Error("Please enter a valid Reel URL");
 
-  const iframe = document.createElement("iframe");
+  const embed=document.createElement("iframe");
+  embed.src="https://www.instagram.com/"+match[1]+"/"+match[2]+"/embed/";
+  embed.height="550";
+  embed.allowFullscreen=true;
+  preview.appendChild(embed);
 
-  iframe.src =
-   "https://www.instagram.com/" +
-   match[1] + "/" + match[2] + "/embed/";
-
-  iframe.title = "Instagram Reel Preview";
-  iframe.allowFullscreen = true;
-  iframe.loading = "lazy";
-
-  preview.appendChild(iframe);
-  preview.style.display = "block";
-
-  message.textContent =
-   "Preview loaded if Instagram allows embedding.";
-
- }catch(error){
-
-  message.textContent = error.message;
-
+  message.textContent="If preview is unavailable, open the Reel in Instagram.";
+ }catch(e){
+  message.textContent="Please enter a valid Instagram Reel link.";
  }
 }
 
-let selectedVideo = null;
-let objectUrl = null;
+document.getElementById("videoFile").addEventListener("change",function(){
+ selectedVideo=this.files[0];
+ const video=document.getElementById("videoPreview");
 
-const fileInput = document.getElementById("videoFile");
-const videoPreview = document.getElementById("videoPreview");
-const downloadButton = document.getElementById("downloadButton");
+ if(videoUrl) URL.revokeObjectURL(videoUrl);
 
-fileInput.addEventListener("change",function(){
-
- const file = this.files[0];
-
- if(!file) return;
-
- if(!file.type.startsWith("video/")){
-  message.textContent = "Please select a valid video.";
-  return;
+ if(selectedVideo){
+  videoUrl=URL.createObjectURL(selectedVideo);
+  video.src=videoUrl;
+  video.hidden=false;
+  document.getElementById("downloadMessage").textContent="Video selected successfully.";
  }
-
- if(objectUrl){
-  URL.revokeObjectURL(objectUrl);
- }
-
- selectedVideo = file;
- objectUrl = URL.createObjectURL(file);
-
- videoPreview.src = objectUrl;
- videoPreview.style.display = "block";
-
- downloadButton.disabled = false;
-
- message.textContent = "Video ready for download.";
-
 });
 
 function downloadVideo(){
-
- if(!selectedVideo || !objectUrl){
-  message.textContent = "Select a video first.";
+ if(!selectedVideo){
+  document.getElementById("downloadMessage").textContent="Please select a video first.";
   return;
  }
 
- const link = document.createElement("a");
+ const a=document.createElement("a");
+ a.href=videoUrl;
+ a.download=selectedVideo.name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
 
- link.href = objectUrl;
- link.download = selectedVideo.name;
-
- document.body.appendChild(link);
- link.click();
- link.remove();
-
- message.textContent =
-  "Download started. Check your Downloads folder.";
-
+ document.getElementById("downloadMessage").textContent="Download started.";
 }
-
 </script>
-
 </body>
 </html>

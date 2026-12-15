@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,18 +15,9 @@ body{
  text-align:center;
  padding:20px;
 }
-.container{
- max-width:480px;
- margin:25px auto;
-}
-h1{
- color:#ff3030;
- font-size:34px;
-}
-.subtitle{
- color:#aaa;
- font-size:14px;
-}
+.container{max-width:480px;margin:25px auto}
+h1{color:#ff3030;font-size:36px}
+.subtitle{color:#aaa;font-size:14px}
 .card{
  background:#171717;
  border:1px solid #333;
@@ -54,24 +46,14 @@ button{
  margin-top:10px;
  cursor:pointer;
 }
-button:disabled{opacity:.5}
 .secondary{background:#292929}
 video{
  width:100%;
  border-radius:10px;
  margin-top:15px;
 }
-#message{
- color:#ff7777;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-footer{
- color:#888;
- font-size:13px;
- margin-top:30px;
- line-height:2;
-}
+#message{color:#ff7777;font-size:14px;overflow-wrap:anywhere}
+footer{color:#888;font-size:13px;margin-top:30px;line-height:2}
 a{color:#ff5555}
 </style>
 </head>
@@ -91,20 +73,29 @@ placeholder="Paste Instagram Reel URL">
 </div>
 
 <div class="card">
+<h3>Authorized Video Download</h3>
+<p>Paste a direct video file URL shared with your permission.</p>
+<input id="authorizedUrl" type="url"
+placeholder="Paste authorized MP4 video URL">
+<button onclick="downloadAuthorized()">DOWNLOAD VIDEO</button>
+<div id="downloadMessage"></div>
+</div>
+
+<div class="card">
 <h3>Upload Your Video</h3>
 <input id="videoFile" type="file" accept="video/*">
 <video id="videoPreview" controls hidden></video>
-<button onclick="downloadVideo()">DOWNLOAD VIDEO</button>
+<button onclick="downloadVideo()">DOWNLOAD MY VIDEO</button>
 </div>
 
 <div class="card">
 <h3>About ClipVault</h3>
-<p>ClipVault helps users preview Instagram links and download their own videos.</p>
+<p>Preview Instagram links and download videos you own or have permission to download.</p>
 </div>
 
 <div class="card">
 <h3>Privacy Policy</h3>
-<p>We do not collect or store videos selected from your device. Use this website responsibly and respect content ownership and privacy.</p>
+<p>We do not collect or store videos selected from your device. Respect content ownership and privacy.</p>
 </div>
 
 <div class="card">
@@ -136,12 +127,43 @@ function downloadVideo(){
   alert("Please select a video first.");
   return;
  }
- const link=document.createElement("a");
  const url=URL.createObjectURL(selectedVideo);
+ const link=document.createElement("a");
  link.href=url;
  link.download=selectedVideo.name;
  link.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function downloadAuthorized(){
+ const input=document.getElementById("authorizedUrl");
+ const message=document.getElementById("downloadMessage");
+ const url=input.value.trim();
+
+ message.textContent="";
+
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol!=="https:"){
+   throw new Error("Use a secure HTTPS video URL.");
+  }
+  if(!/\.(mp4|webm|mov)(\?.*)?$/i.test(parsed.pathname+parsed.search)){
+   throw new Error("Please enter a direct MP4, WebM or MOV video link.");
+  }
+
+  const link=document.createElement("a");
+  link.href=parsed.href;
+  link.download="clipvault-video";
+  link.target="_blank";
+  link.rel="noopener";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  message.textContent="Download requested. If it opens in a new tab, use the browser download option.";
+ }catch(error){
+  message.textContent=error.message || "Unable to download this video.";
+ }
 }
 
 async function previewReel(){
@@ -173,10 +195,16 @@ async function previewReel(){
   }
 
   preview.innerHTML=data.html;
-  const script=document.createElement("script");
-  script.src="https://www.instagram.com/embed.js";
-  script.async=true;
-  document.body.appendChild(script);
+
+  if(!document.querySelector('script[src="https://www.instagram.com/embed.js"]')){
+   const script=document.createElement("script");
+   script.src="https://www.instagram.com/embed.js";
+   script.async=true;
+   document.body.appendChild(script);
+  }else if(window.instgrm){
+   window.instgrm.Embeds.process();
+  }
+
   message.textContent="Preview loaded.";
  }catch(error){
   message.textContent=error.message+" You can open the Reel on Instagram.";
@@ -185,4 +213,3 @@ async function previewReel(){
 </script>
 </body>
 </html>
-

@@ -1,13 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Instagram Downloader - Premium</title>
-
-<meta name="description" content="Preview public Instagram Reels and posts. Use content you own or have permission to access.">
-<meta name="robots" content="index, follow">
+<title>Instagram Downloader</title>
 
 <style>
 * {
@@ -16,332 +13,249 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  padding: 20px;
   background: #080808;
   color: white;
-}
-
-header {
-  padding: 22px 15px;
-  text-align: center;
-  background: #111;
-  border-bottom: 1px solid #292929;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 27px;
-  letter-spacing: 1px;
-}
-
-header span,
-.hero h2 span {
-  color: #ff3030;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 18px 35px;
-}
-
-.hero h2 {
-  font-size: 32px;
-}
-
-.hero p {
-  color: #aaa;
-  line-height: 1.7;
+  font-family: Arial, sans-serif;
 }
 
 .container {
-  max-width: 680px;
-  margin: auto;
-  padding: 15px;
-}
-
-.downloader {
+  max-width: 480px;
+  margin: 45px auto;
+  padding: 25px;
   background: #151515;
-  border: 1px solid #333;
-  border-radius: 16px;
-  padding: 28px 22px;
+  border: 1px solid #292929;
+  border-radius: 18px;
   text-align: center;
 }
 
-.downloader h3 {
-  font-size: 22px;
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ff3030;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 14px;
+  margin: 12px 0 25px;
 }
 
 input {
   width: 100%;
-  padding: 17px;
-  margin: 18px 0;
+  padding: 15px;
   background: #080808;
   border: 1px solid #444;
   border-radius: 9px;
   color: white;
-  font-size: 15px;
-}
-
-input:focus {
-  border-color: #ff3030;
   outline: none;
+  font-size: 14px;
 }
 
 button {
   width: 100%;
-  padding: 16px;
-  background: #e52323;
-  color: white;
+  padding: 15px;
+  margin-top: 15px;
   border: none;
   border-radius: 9px;
-  font-size: 17px;
+  background: #e50920;
+  color: white;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
 }
 
-button:hover {
-  background: #ff3838;
+button:disabled {
+  opacity: .5;
+}
+
+#preview {
+  display: none;
+  margin-top: 22px;
+}
+
+iframe {
+  width: 100%;
+  height: 480px;
+  border: 0;
+  border-radius: 10px;
+  background: white;
+}
+
+#downloadSection {
+  display: none;
+  margin-top: 20px;
+  text-align: left;
+}
+
+label {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+label input {
+  width: auto;
 }
 
 #message {
   color: #ff7777;
-  margin-top: 18px;
-  line-height: 1.6;
+  font-size: 13px;
+  margin-top: 15px;
   overflow-wrap: anywhere;
 }
 
-#preview {
-  margin-top: 22px;
-  display: none;
-}
-
-#preview iframe {
-  width: 100%;
-  min-height: 520px;
-  border: none;
-  border-radius: 12px;
-  background: white;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+.footer {
+  color: #777;
+  font-size: 12px;
   margin-top: 25px;
-}
-
-.feature,
-.info {
-  background: #151515;
-  border: 1px solid #292929;
-  border-radius: 12px;
-  padding: 18px;
-}
-
-.feature {
-  text-align: center;
-}
-
-.feature h4,
-.info h3 {
-  color: #ff3838;
-}
-
-.feature p,
-.info p {
-  color: #aaa;
-  line-height: 1.7;
-}
-
-.info {
-  margin-top: 25px;
-}
-
-footer {
-  margin-top: 50px;
-  padding: 28px 12px;
-  text-align: center;
-  background: #111;
-  border-top: 1px solid #292929;
-  line-height: 2;
-  font-size: 13px;
-  color: #999;
-}
-
-footer a {
-  color: #ff4545;
-  text-decoration: none;
-  margin: 0 5px;
-}
-
-@media(max-width: 500px) {
-  .hero h2 {
-    font-size: 26px;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>INSTA<span>DOWNLOAD</span></h1>
-</header>
+<div class="container">
 
-<section class="hero">
-  <h2>Instagram <span>Reels & Videos</span></h2>
-  <p>
-    Paste your Instagram link below.<br>
-    Preview supported public Instagram content.
-  </p>
-</section>
+  <div class="logo">INSTA DOWNLOAD</div>
 
-<main class="container">
+  <div class="subtitle">
+    Instagram Reel Preview & Authorized Downloads
+  </div>
 
-<section class="downloader">
+  <input
+    type="url"
+    id="reelUrl"
+    placeholder="Paste Instagram Reel URL"
+  >
 
-<h3>Instagram Reel Preview</h3>
+  <button onclick="previewReel()">
+    PREVIEW REEL
+  </button>
 
-<p style="color:#aaa">
-Paste your Instagram post or Reel URL
-</p>
+  <div id="preview"></div>
 
-<input
-  type="url"
-  id="instagramUrl"
-  placeholder="https://www.instagram.com/reel/..."
->
+  <div id="downloadSection">
 
-<button onclick="previewMedia()">
-  PREVIEW REEL
-</button>
+    <label>
+      <input type="checkbox" id="permission">
+      I own this video or have permission to download it.
+    </label>
 
-<div id="message" role="status" aria-live="polite"></div>
+    <button onclick="downloadMedia()">
+      DOWNLOAD
+    </button>
 
-<div id="preview"></div>
+  </div>
 
-</section>
+  <div id="message"></div>
 
-<section class="features">
+  <div class="footer">
+    Independent website. Not affiliated with Instagram or Meta.
+  </div>
 
-<div class="feature">
-<h4>Reels</h4>
-<p>Instagram Reel preview</p>
 </div>
-
-<div class="feature">
-<h4>Videos</h4>
-<p>Public video posts</p>
-</div>
-
-<div class="feature">
-<h4>Posts</h4>
-<p>Instagram post preview</p>
-</div>
-
-</section>
-
-<section class="info">
-
-<h3>How to use</h3>
-<p>1. Copy an Instagram Reel or post link.</p>
-<p>2. Paste the link above.</p>
-<p>3. Press Preview Reel.</p>
-
-<h3>Important Notice</h3>
-<p>
-Only access and use content you own or have permission
-to use. Respect copyright and Instagram rules.
-</p>
-
-</section>
-
-</main>
-
-<footer>
-
-<p>
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a> |
-<a href="contact.html">Contact Us</a>
-</p>
-
-<p>
-Independent website. Not affiliated with Instagram or Meta.
-</p>
-
-<p>© 2026 Instagram Downloader</p>
-
-</footer>
 
 <script>
 
-function previewMedia() {
+function previewReel() {
 
-  const input = document.getElementById("instagramUrl");
-  const message = document.getElementById("message");
+  const url = document.getElementById("reelUrl").value.trim();
   const preview = document.getElementById("preview");
+  const message = document.getElementById("message");
+  const downloadSection = document.getElementById("downloadSection");
 
-  const url = input.value.trim();
-
-  preview.style.display = "none";
   preview.innerHTML = "";
-
-  if (!url) {
-    message.textContent = "Please paste an Instagram link.";
-    return;
-  }
-
-  let parsed;
+  preview.style.display = "none";
+  downloadSection.style.display = "none";
+  message.textContent = "";
 
   try {
-    parsed = new URL(url);
-  } catch {
-    message.textContent = "Please enter a valid URL.";
+
+    const parsed = new URL(url);
+
+    if (
+      parsed.protocol !== "https:" ||
+      !["instagram.com", "www.instagram.com"].includes(parsed.hostname)
+    ) {
+      throw new Error("Please enter a valid Instagram URL.");
+    }
+
+    const match = parsed.pathname.match(
+      /^\/(reel|p|tv)\/([A-Za-z0-9_-]+)\/?/
+    );
+
+    if (!match) {
+      throw new Error("Please enter a valid Reel or post link.");
+    }
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src =
+      "https://www.instagram.com/" +
+      match[1] + "/" + match[2] + "/embed/";
+
+    iframe.title = "Instagram preview";
+    iframe.allowFullscreen = true;
+    iframe.loading = "lazy";
+
+    preview.appendChild(iframe);
+    preview.style.display = "block";
+
+    downloadSection.style.display = "block";
+
+    message.textContent =
+      "Preview loaded if Instagram embedding is available.";
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  }
+}
+
+async function downloadMedia() {
+
+  const url = document.getElementById("reelUrl").value.trim();
+  const permission = document.getElementById("permission").checked;
+  const message = document.getElementById("message");
+
+  if (!permission) {
+    message.textContent =
+      "Please confirm that you own the content or have permission.";
     return;
   }
 
-  if (
-    parsed.protocol !== "https:" ||
-    !["instagram.com", "www.instagram.com"].includes(parsed.hostname)
-  ) {
-    message.textContent = "Please enter a valid Instagram URL.";
-    return;
+  message.textContent = "Checking download service...";
+
+  try {
+
+    const response = await fetch("/api/download", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        url: url,
+        authorized: true
+      })
+    });
+
+    const data = await response.json();
+
+    message.textContent = data.message ||
+      "Download service response received.";
+
+  } catch (error) {
+
+    message.textContent = "Unable to connect to server.";
+
   }
-
-  const match = parsed.pathname.match(
-    /^\/(reel|p|tv)\/([A-Za-z0-9_-]+)\/?/
-  );
-
-  if (!match) {
-    message.textContent = "Please enter a valid Instagram Reel or post link.";
-    return;
-  }
-
-  const embed = document.createElement("iframe");
-
-  embed.src =
-    "https://www.instagram.com/" +
-    match[1] + "/" + match[2] + "/embed/";
-
-  embed.title = "Instagram content preview";
-  embed.allowFullscreen = true;
-  embed.loading = "lazy";
-
-  preview.appendChild(embed);
-  preview.style.display = "block";
-
-  message.textContent =
-    "Loading preview. Instagram embedding must be available for this post.";
 }
 
 </script>
 
 </body>
 </html>
-

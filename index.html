@@ -1,52 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INSTA DOWNLOAD</title>
+<title>ClipVault - Video Downloader</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:white;
- font-family:Arial,sans-serif;text-align:center;
- padding:20px
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:20px;
 }
-.container{max-width:480px;margin:25px auto}
-h1{color:#ff3030;font-size:32px}
-.subtitle{color:#bbb}
+.container{
+ max-width:480px;
+ margin:25px auto;
+}
+h1{
+ color:#ff3030;
+ font-size:34px;
+}
+.subtitle{
+ color:#aaa;
+ font-size:14px;
+}
 .card{
- background:#171717;padding:22px;
- border:1px solid #333;border-radius:16px;
- margin:20px 0
+ background:#171717;
+ border:1px solid #333;
+ border-radius:15px;
+ padding:20px;
+ margin:20px 0;
 }
-input[type=text]{
- width:100%;padding:15px;border-radius:9px;
- border:1px solid #555;background:#080808;
- color:white;font-size:15px
+input{
+ width:100%;
+ padding:15px;
+ border-radius:9px;
+ border:1px solid #555;
+ background:#090909;
+ color:white;
+ margin:12px 0;
 }
 button{
- width:100%;padding:15px;margin-top:13px;
- border:0;border-radius:9px;
- background:#e32636;color:white;
- font-weight:bold;font-size:16px
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:9px;
+ background:#ff3030;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ margin-top:10px;
+ cursor:pointer;
 }
-button:active{opacity:.8}
-input[type=file]{width:100%;margin-top:15px}
-video{width:100%;margin-top:15px;border-radius:10px}
-#message{color:#ff7777;margin-top:12px}
-iframe{width:100%;border:0;margin-top:15px}
-footer{color:#888;font-size:12px;margin-top:30px}
+button:disabled{opacity:.5}
+.secondary{background:#292929}
+video{
+ width:100%;
+ border-radius:10px;
+ margin-top:15px;
+}
+#message{
+ color:#ff7777;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+footer{
+ color:#888;
+ font-size:13px;
+ margin-top:30px;
+ line-height:2;
+}
+a{color:#ff5555}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>INSTA DOWNLOAD</h1>
-<p class="subtitle">Instagram Reel Preview & Authorized Downloads</p>
+
+<h1>CLIPVAULT</h1>
+<p class="subtitle">Instagram Reel Preview & Video Downloads</p>
 
 <div class="card">
 <h3>Instagram Reel Preview</h3>
-<input id="reelUrl" type="text"
+<input id="reelUrl" type="url"
 placeholder="Paste Instagram Reel URL">
 <button onclick="previewReel()">PREVIEW REEL</button>
 <div id="message"></div>
@@ -54,25 +91,60 @@ placeholder="Paste Instagram Reel URL">
 </div>
 
 <div class="card">
-<h3>Download Your Own Videos</h3>
-<p>Select a video from your mobile gallery</p>
+<h3>Upload Your Video</h3>
 <input id="videoFile" type="file" accept="video/*">
 <video id="videoPreview" controls hidden></video>
 <button onclick="downloadVideo()">DOWNLOAD VIDEO</button>
-<div id="downloadMessage"></div>
+</div>
+
+<div class="card">
+<h3>About ClipVault</h3>
+<p>ClipVault helps users preview Instagram links and download their own videos.</p>
+</div>
+
+<div class="card">
+<h3>Privacy Policy</h3>
+<p>We do not collect or store videos selected from your device. Use this website responsibly and respect content ownership and privacy.</p>
+</div>
+
+<div class="card">
+<h3>Contact Us</h3>
+<p>Email: instagram.downloader.help2026@gmail.com</p>
 </div>
 
 <footer>
-Please download only videos you own or have permission to use.<br><br>
-Independent website. Not affiliated with Instagram or Meta.
+<p>ClipVault © 2026</p>
+<p>Not affiliated with Instagram or Meta.</p>
 </footer>
+
 </div>
 
 <script>
-let selectedVideo = null;
-let videoUrl = null;
+const fileInput=document.getElementById("videoFile");
+const video=document.getElementById("videoPreview");
+let selectedVideo=null;
 
-function previewReel(){
+fileInput.addEventListener("change",function(){
+ selectedVideo=this.files[0];
+ if(!selectedVideo)return;
+ video.src=URL.createObjectURL(selectedVideo);
+ video.hidden=false;
+});
+
+function downloadVideo(){
+ if(!selectedVideo){
+  alert("Please select a video first.");
+  return;
+ }
+ const link=document.createElement("a");
+ const url=URL.createObjectURL(selectedVideo);
+ link.href=url;
+ link.download=selectedVideo.name;
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function previewReel(){
  const url=document.getElementById("reelUrl").value.trim();
  const message=document.getElementById("message");
  const preview=document.getElementById("preview");
@@ -80,59 +152,37 @@ function previewReel(){
  preview.innerHTML="";
  message.textContent="";
 
- try{
-  const parsed=new URL(url);
-  const host=parsed.hostname.toLowerCase();
-
-  if(!["instagram.com","www.instagram.com","m.instagram.com"].includes(host)){
-   throw new Error("Invalid Instagram URL");
-  }
-
-  const match=parsed.pathname.match(/^\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
-
-  if(!match) throw new Error("Please enter a valid Reel URL");
-
-  const embed=document.createElement("iframe");
-  embed.src="https://www.instagram.com/"+match[1]+"/"+match[2]+"/embed/";
-  embed.height="550";
-  embed.allowFullscreen=true;
-  preview.appendChild(embed);
-
-  message.textContent="If preview is unavailable, open the Reel in Instagram.";
- }catch(e){
-  message.textContent="Please enter a valid Instagram Reel link.";
- }
-}
-
-document.getElementById("videoFile").addEventListener("change",function(){
- selectedVideo=this.files[0];
- const video=document.getElementById("videoPreview");
-
- if(videoUrl) URL.revokeObjectURL(videoUrl);
-
- if(selectedVideo){
-  videoUrl=URL.createObjectURL(selectedVideo);
-  video.src=videoUrl;
-  video.hidden=false;
-  document.getElementById("downloadMessage").textContent="Video selected successfully.";
- }
-});
-
-function downloadVideo(){
- if(!selectedVideo){
-  document.getElementById("downloadMessage").textContent="Please select a video first.";
+ if(!/^https:\/\/(www\.)?instagram\.com\/(reel|p|tv)\//i.test(url)){
+  message.textContent="Please enter a valid Instagram Reel URL.";
   return;
  }
 
- const a=document.createElement("a");
- a.href=videoUrl;
- a.download=selectedVideo.name;
- document.body.appendChild(a);
- a.click();
- a.remove();
+ message.textContent="Loading preview...";
 
- document.getElementById("downloadMessage").textContent="Download started.";
+ try{
+  const response=await fetch("/api/preview",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({url})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "Preview unavailable.");
+  }
+
+  preview.innerHTML=data.html;
+  const script=document.createElement("script");
+  script.src="https://www.instagram.com/embed.js";
+  script.async=true;
+  document.body.appendChild(script);
+  message.textContent="Preview loaded.";
+ }catch(error){
+  message.textContent=error.message+" You can open the Reel on Instagram.";
+ }
 }
 </script>
 </body>
 </html>
+

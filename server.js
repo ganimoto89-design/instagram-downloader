@@ -5,7 +5,7 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
@@ -14,19 +14,20 @@ app.get("/", (req, res) => {
 
 app.get("/api/status", (req, res) => {
   res.json({
+    success: true,
     status: "online",
-    message: "ClipVault Preview Server is running"
+    name: "ClipVault",
+    message: "ClipVault server is running"
   });
 });
 
-// Instagram Reel Preview using Meta oEmbed
-app.post("/api/preview", async (req, res) => {
+app.post("/api/preview", (req, res) => {
   const { url } = req.body || {};
 
   if (!url || typeof url !== "string") {
     return res.status(400).json({
       success: false,
-      message: "Please provide an Instagram URL."
+      message: "Please enter a video URL."
     });
   }
 
@@ -35,7 +36,8 @@ app.post("/api/preview", async (req, res) => {
 
     if (
       parsed.protocol !== "https:" ||
-      !["instagram.com", "www.instagram.com"].includes(parsed.hostname)
+      !["instagram.com", "www.instagram.com"].includes(parsed.hostname) ||
+      !/^\/(reel|reels|p|tv)\//.test(parsed.pathname)
     ) {
       return res.status(400).json({
         success: false,
@@ -43,44 +45,27 @@ app.post("/api/preview", async (req, res) => {
       });
     }
 
-    const apiUrl = new URL(
-      "https://graph.facebook.com/v27.0/instagram_oembed"
-    );
-
-    apiUrl.searchParams.set("url", parsed.toString());
-    apiUrl.searchParams.set("omitscript", "false");
-
-    const response = await fetch(apiUrl);
-    const data = await response.json();
-
-    if (!response.ok) {
-      return res.status(400).json({
-        success: false,
-        message: data.error?.message || "Instagram preview unavailable."
-      });
-    }
-
-    return res.json({
+    res.json({
       success: true,
-      html: data.html
+      message: "Valid Instagram URL",
+      url: parsed.toString()
     });
 
-  } catch (error) {
-    return res.status(400).json({
+  } catch {
+    res.status(400).json({
       success: false,
-      message: "Unable to load Instagram preview."
+      message: "Invalid URL."
     });
   }
 });
 
-// Authorized downloads are not configured yet.
 app.post("/api/download", (req, res) => {
-  return res.status(501).json({
+  res.status(501).json({
     success: false,
-    message: "Authorized download service is not configured yet."
+    message: "Download provider is not connected yet."
   });
 });
 
 app.listen(PORT, () => {
-  console.log("Server running on port " + PORT);
+  console.log("ClipVault running on port " + PORT);
 });

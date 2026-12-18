@@ -1,146 +1,235 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClipVault - Instagram Reel Preview</title>
-  <meta name="description" content="ClipVault - Instagram Reel link preview tool.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      min-height: 100vh;
-    }
-    header {
-      padding: 22px;
-      text-align: center;
-      border-bottom: 1px solid #252d45;
-    }
-    .logo { font-size: 27px; font-weight: bold; color: #8b9cff; }
-    .container {
-      width: 90%;
-      max-width: 600px;
-      margin: 65px auto;
-      text-align: center;
-      background: #151d33;
-      padding: 30px 22px;
-      border-radius: 18px;
-      border: 1px solid #293653;
-    }
-    h1 { font-size: 28px; }
-    p { color: #b9c2d8; line-height: 1.6; }
-    input {
-      width: 100%;
-      padding: 16px;
-      margin: 18px 0 12px;
-      border: 1px solid #44516f;
-      border-radius: 10px;
-      background: #0b1020;
-      color: white;
-      font-size: 15px;
-    }
-    button {
-      width: 100%;
-      padding: 15px;
-      background: #6578ff;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .6; }
-    #result {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 10px;
-      background: #0b1020;
-      overflow-wrap: anywhere;
-      display: none;
-    }
-    a { color: #9eafff; }
-    footer {
-      text-align: center;
-      color: #8994ad;
-      padding: 25px;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipVault - Instagram Reel Preview</title>
+<meta name="description" content="ClipVault Instagram Reel Preview Tool">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #252d45;
+}
+.logo{
+ font-size:30px;
+ font-weight:bold;
+ color:#8b9cff;
+}
+.container{
+ width:90%;
+ max-width:600px;
+ margin:55px auto;
+ text-align:center;
+ background:#151d33;
+ padding:30px 22px;
+ border-radius:18px;
+ border:1px solid #293653;
+}
+h1{font-size:28px}
+p{color:#b9c2d8;line-height:1.6}
+input{
+ width:100%;
+ padding:16px;
+ margin:18px 0 12px;
+ border:1px solid #44516f;
+ border-radius:10px;
+ background:#0b1020;
+ color:white;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:15px;
+ background:#6578ff;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.6}
+#result{
+ margin-top:20px;
+ padding:15px;
+ border-radius:10px;
+ background:#0b1020;
+ overflow-wrap:anywhere;
+ display:none;
+}
+#preview{
+ margin-top:20px;
+ display:none;
+}
+iframe{
+ width:100%;
+ max-width:400px;
+ height:520px;
+ border:0;
+ border-radius:12px;
+ background:#151d33;
+}
+a{color:#9eafff}
+.openLink{
+ display:inline-block;
+ margin-top:15px;
+ font-size:17px;
+}
+footer{
+ text-align:center;
+ color:#8994ad;
+ padding:25px;
+ font-size:13px;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="logo">ClipVault</div>
-    <p>Instagram Reel Preview</p>
-  </header>
 
-  <main class="container">
-    <h1>Reel Link Preview</h1>
-    <p>Paste an Instagram Reel link below to validate it.</p>
+<header>
+ <div class="logo">ClipVault</div>
+ <p>Instagram Reel Preview</p>
+</header>
 
-    <input
-      type="url"
-      id="reelUrl"
-      placeholder="Paste Instagram Reel URL here"
-    >
+<main class="container">
 
-    <button id="previewBtn" onclick="checkLink()">
-      Check Link
-    </button>
+<h1>Reel Link Preview</h1>
+<p>Paste an Instagram Reel link below to preview it.</p>
 
-    <div id="result"></div>
-  </main>
+<input
+ type="url"
+ id="reelUrl"
+ placeholder="Paste Instagram Reel URL here"
+>
 
-  <footer>
-    <p>ClipVault is an independent link preview tool.</p>
-    <p>Only access or download content you own or have permission to use.</p>
-  </footer>
+<button id="previewBtn" onclick="checkLink()">
+ Check Link
+</button>
 
-  <script>
-    async function checkLink() {
-      const input = document.getElementById("reelUrl");
-      const button = document.getElementById("previewBtn");
-      const result = document.getElementById("result");
+<div id="result"></div>
 
-      result.style.display = "block";
-      result.textContent = "Checking link...";
-      button.disabled = true;
+<div id="preview">
+ <h2>Reel Preview</h2>
+ <iframe
+  id="reelFrame"
+  title="Instagram Reel Preview"
+  allowfullscreen
+  allow="autoplay; encrypted-media; picture-in-picture"
+  loading="lazy">
+ </iframe>
+ <p>
+  <a id="openLink" class="openLink"
+   target="_blank"
+   rel="noopener noreferrer">
+   Open Instagram Reel
+  </a>
+ </p>
+</div>
 
-      try {
-        const response = await fetch("/api/preview", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: input.value.trim() })
-        });
+</main>
 
-        const data = await response.json();
+<footer>
+ <p>ClipVault is an independent link preview tool.</p>
+ <p>Only access or download content you own or have permission to use.</p>
+</footer>
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Invalid link.");
-        }
+<script>
 
-        result.innerHTML = "";
+function getInstagramUrl(value){
 
-        const message = document.createElement("p");
-        message.textContent = "Instagram link is valid!";
-        result.appendChild(message);
+ try{
+  const url = new URL(value);
 
-        const link = document.createElement("a");
-        link.href = data.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open Instagram Reel";
-        result.appendChild(link);
+  if(
+   !["instagram.com","www.instagram.com","m.instagram.com"]
+   .includes(url.hostname)
+  ) return null;
 
-      } catch (error) {
-        result.textContent = error.message || "Something went wrong.";
-      } finally {
-        button.disabled = false;
-      }
-    }
-  </script>
+  const match = url.pathname.match(
+   /^\/(reel|reels|p)\/([A-Za-z0-9_-]+)\/?$/
+  );
+
+  if(!match) return null;
+
+  return {
+   url:"https://www.instagram.com/"+match[1]+"/"+match[2]+"/",
+   embed:"https://www.instagram.com/"+match[1]+"/"+match[2]+"/embed/"
+  };
+
+ }catch(e){
+  return null;
+ }
+}
+
+async function checkLink(){
+
+ const input=document.getElementById("reelUrl");
+ const button=document.getElementById("previewBtn");
+ const result=document.getElementById("result");
+ const preview=document.getElementById("preview");
+ const frame=document.getElementById("reelFrame");
+ const openLink=document.getElementById("openLink");
+
+ const reel=getInstagramUrl(input.value.trim());
+
+ result.style.display="block";
+ preview.style.display="none";
+ frame.src="";
+
+ if(!reel){
+  result.textContent="Please enter a valid Instagram Reel link.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Checking...";
+
+ try{
+
+  const response=await fetch("/api/preview",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({url:reel.url})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "Unable to validate link.");
+  }
+
+  result.textContent="Instagram link is valid!";
+
+  openLink.href=reel.url;
+  frame.src=reel.embed;
+
+  preview.style.display="block";
+
+ }catch(error){
+
+  result.textContent=error.message || "Something went wrong.";
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Check Link";
+
+ }
+
+}
+
+</script>
+
 </body>
 </html>

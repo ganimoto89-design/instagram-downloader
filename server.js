@@ -16,20 +16,12 @@ app.get("/api/status", (req, res) => {
   res.json({
     success: true,
     status: "online",
-    name: "ClipVault",
-    message: "ClipVault server is running"
+    name: "ClipVault"
   });
 });
 
 app.post("/api/preview", (req, res) => {
   const { url } = req.body || {};
-
-  if (!url || typeof url !== "string") {
-    return res.status(400).json({
-      success: false,
-      message: "Please enter a video URL."
-    });
-  }
 
   try {
     const parsed = new URL(url);
@@ -39,22 +31,18 @@ app.post("/api/preview", (req, res) => {
       !["instagram.com", "www.instagram.com"].includes(parsed.hostname) ||
       !/^\/(reel|reels|p|tv)\//.test(parsed.pathname)
     ) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid Instagram URL."
-      });
+      throw new Error("Invalid Instagram URL");
     }
 
     res.json({
       success: true,
-      message: "Valid Instagram URL",
-      url: parsed.toString()
+      url: parsed.toString(),
+      message: "Valid Instagram link"
     });
-
   } catch {
     res.status(400).json({
       success: false,
-      message: "Invalid URL."
+      message: "Please enter a valid Instagram Reel link."
     });
   }
 });
@@ -62,7 +50,7 @@ app.post("/api/preview", (req, res) => {
 app.post("/api/download", (req, res) => {
   res.status(501).json({
     success: false,
-    message: "Download provider is not connected yet."
+    message: "Download service not connected."
   });
 });
 

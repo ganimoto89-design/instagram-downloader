@@ -1,215 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClipVault - Video Downloader</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- padding:20px;
-}
-.container{max-width:480px;margin:25px auto}
-h1{color:#ff3030;font-size:36px}
-.subtitle{color:#aaa;font-size:14px}
-.card{
- background:#171717;
- border:1px solid #333;
- border-radius:15px;
- padding:20px;
- margin:20px 0;
-}
-input{
- width:100%;
- padding:15px;
- border-radius:9px;
- border:1px solid #555;
- background:#090909;
- color:white;
- margin:12px 0;
-}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:9px;
- background:#ff3030;
- color:white;
- font-weight:bold;
- font-size:15px;
- margin-top:10px;
- cursor:pointer;
-}
-.secondary{background:#292929}
-video{
- width:100%;
- border-radius:10px;
- margin-top:15px;
-}
-#message{color:#ff7777;font-size:14px;overflow-wrap:anywhere}
-footer{color:#888;font-size:13px;margin-top:30px;line-height:2}
-a{color:#ff5555}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipVault - Instagram Reel Preview</title>
+  <meta name="description" content="ClipVault - Instagram Reel link preview tool.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 1px solid #252d45;
+    }
+    .logo { font-size: 27px; font-weight: bold; color: #8b9cff; }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 65px auto;
+      text-align: center;
+      background: #151d33;
+      padding: 30px 22px;
+      border-radius: 18px;
+      border: 1px solid #293653;
+    }
+    h1 { font-size: 28px; }
+    p { color: #b9c2d8; line-height: 1.6; }
+    input {
+      width: 100%;
+      padding: 16px;
+      margin: 18px 0 12px;
+      border: 1px solid #44516f;
+      border-radius: 10px;
+      background: #0b1020;
+      color: white;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #6578ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #0b1020;
+      overflow-wrap: anywhere;
+      display: none;
+    }
+    a { color: #9eafff; }
+    footer {
+      text-align: center;
+      color: #8994ad;
+      padding: 25px;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
+  <header>
+    <div class="logo">ClipVault</div>
+    <p>Instagram Reel Preview</p>
+  </header>
 
-<h1>CLIPVAULT</h1>
-<p class="subtitle">Instagram Reel Preview & Video Downloads</p>
+  <main class="container">
+    <h1>Reel Link Preview</h1>
+    <p>Paste an Instagram Reel link below to validate it.</p>
 
-<div class="card">
-<h3>Instagram Reel Preview</h3>
-<input id="reelUrl" type="url"
-placeholder="Paste Instagram Reel URL">
-<button onclick="previewReel()">PREVIEW REEL</button>
-<div id="message"></div>
-<div id="preview"></div>
-</div>
+    <input
+      type="url"
+      id="reelUrl"
+      placeholder="Paste Instagram Reel URL here"
+    >
 
-<div class="card">
-<h3>Authorized Video Download</h3>
-<p>Paste a direct video file URL shared with your permission.</p>
-<input id="authorizedUrl" type="url"
-placeholder="Paste authorized MP4 video URL">
-<button onclick="downloadAuthorized()">DOWNLOAD VIDEO</button>
-<div id="downloadMessage"></div>
-</div>
+    <button id="previewBtn" onclick="checkLink()">
+      Check Link
+    </button>
 
-<div class="card">
-<h3>Upload Your Video</h3>
-<input id="videoFile" type="file" accept="video/*">
-<video id="videoPreview" controls hidden></video>
-<button onclick="downloadVideo()">DOWNLOAD MY VIDEO</button>
-</div>
+    <div id="result"></div>
+  </main>
 
-<div class="card">
-<h3>About ClipVault</h3>
-<p>Preview Instagram links and download videos you own or have permission to download.</p>
-</div>
+  <footer>
+    <p>ClipVault is an independent link preview tool.</p>
+    <p>Only access or download content you own or have permission to use.</p>
+  </footer>
 
-<div class="card">
-<h3>Privacy Policy</h3>
-<p>We do not collect or store videos selected from your device. Respect content ownership and privacy.</p>
-</div>
+  <script>
+    async function checkLink() {
+      const input = document.getElementById("reelUrl");
+      const button = document.getElementById("previewBtn");
+      const result = document.getElementById("result");
 
-<div class="card">
-<h3>Contact Us</h3>
-<p>Email: instagram.downloader.help2026@gmail.com</p>
-</div>
+      result.style.display = "block";
+      result.textContent = "Checking link...";
+      button.disabled = true;
 
-<footer>
-<p>ClipVault © 2026</p>
-<p>Not affiliated with Instagram or Meta.</p>
-</footer>
+      try {
+        const response = await fetch("/api/preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: input.value.trim() })
+        });
 
-</div>
+        const data = await response.json();
 
-<script>
-const fileInput=document.getElementById("videoFile");
-const video=document.getElementById("videoPreview");
-let selectedVideo=null;
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Invalid link.");
+        }
 
-fileInput.addEventListener("change",function(){
- selectedVideo=this.files[0];
- if(!selectedVideo)return;
- video.src=URL.createObjectURL(selectedVideo);
- video.hidden=false;
-});
+        result.innerHTML = "";
 
-function downloadVideo(){
- if(!selectedVideo){
-  alert("Please select a video first.");
-  return;
- }
- const url=URL.createObjectURL(selectedVideo);
- const link=document.createElement("a");
- link.href=url;
- link.download=selectedVideo.name;
- link.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
+        const message = document.createElement("p");
+        message.textContent = "Instagram link is valid!";
+        result.appendChild(message);
 
-async function downloadAuthorized(){
- const input=document.getElementById("authorizedUrl");
- const message=document.getElementById("downloadMessage");
- const url=input.value.trim();
+        const link = document.createElement("a");
+        link.href = data.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open Instagram Reel";
+        result.appendChild(link);
 
- message.textContent="";
-
- try{
-  const parsed=new URL(url);
-  if(parsed.protocol!=="https:"){
-   throw new Error("Use a secure HTTPS video URL.");
-  }
-  if(!/\.(mp4|webm|mov)(\?.*)?$/i.test(parsed.pathname+parsed.search)){
-   throw new Error("Please enter a direct MP4, WebM or MOV video link.");
-  }
-
-  const link=document.createElement("a");
-  link.href=parsed.href;
-  link.download="clipvault-video";
-  link.target="_blank";
-  link.rel="noopener";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  message.textContent="Download requested. If it opens in a new tab, use the browser download option.";
- }catch(error){
-  message.textContent=error.message || "Unable to download this video.";
- }
-}
-
-async function previewReel(){
- const url=document.getElementById("reelUrl").value.trim();
- const message=document.getElementById("message");
- const preview=document.getElementById("preview");
-
- preview.innerHTML="";
- message.textContent="";
-
- if(!/^https:\/\/(www\.)?instagram\.com\/(reel|p|tv)\//i.test(url)){
-  message.textContent="Please enter a valid Instagram Reel URL.";
-  return;
- }
-
- message.textContent="Loading preview...";
-
- try{
-  const response=await fetch("/api/preview",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({url})
-  });
-
-  const data=await response.json();
-
-  if(!response.ok || !data.success){
-   throw new Error(data.message || "Preview unavailable.");
-  }
-
-  preview.innerHTML=data.html;
-
-  if(!document.querySelector('script[src="https://www.instagram.com/embed.js"]')){
-   const script=document.createElement("script");
-   script.src="https://www.instagram.com/embed.js";
-   script.async=true;
-   document.body.appendChild(script);
-  }else if(window.instgrm){
-   window.instgrm.Embeds.process();
-  }
-
-  message.textContent="Preview loaded.";
- }catch(error){
-  message.textContent=error.message+" You can open the Reel on Instagram.";
- }
-}
-</script>
+      } catch (error) {
+        result.textContent = error.message || "Something went wrong.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+  </script>
 </body>
 </html>
